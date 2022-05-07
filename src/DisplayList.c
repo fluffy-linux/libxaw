@@ -494,7 +494,7 @@ XawDestroyDisplayList(_XawDisplayList *dlist)
 
 /**********************************************************************
  * If you want to implement your own class of procedures, look at
- * the code bellow.
+ * the code below.
  **********************************************************************/
 /* Start of Implementation of class "xlib" */
 typedef struct _XawXlibData {

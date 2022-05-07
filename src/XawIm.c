@@ -357,7 +357,7 @@ DestroyAllIM(XawVendorShellExtPart *ve)
     contextErrDataRec *contextErrData;
 
     /*
-     * Destory all ICs
+     * Destroy all ICs
      */
     if (IsSharedIC(ve)) {
         if ((p = ve->ic.shared_ic_table) && p->xic) {
