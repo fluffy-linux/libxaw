@@ -1583,6 +1583,7 @@ XawTextSinkConvertPropertyList(String name, String spec, Screen *screen,
 		if (prev)
 		    prev->next = NULL;
 		XawFreeParamsStruct(params);
+		XtFree((char *)prop);
 		return (NULL);
 	    }
 	    prop->mask |= XAW_TPROP_FONT;
@@ -1602,6 +1603,7 @@ XawTextSinkConvertPropertyList(String name, String spec, Screen *screen,
 		if (prev)
 		    prev->next = NULL;
 		XawFreeParamsStruct(params);
+		XtFree((char *)prop);
 		return (NULL);
 	    }
 	    prop->foreground = color.pixel;
@@ -1619,6 +1621,7 @@ XawTextSinkConvertPropertyList(String name, String spec, Screen *screen,
 		if (prev)
 		    prev->next = NULL;
 		XawFreeParamsStruct(params);
+		XtFree((char *)prop);
 		return (NULL);
 	    }
 	    prop->background = color.pixel;
