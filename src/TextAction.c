@@ -403,14 +403,14 @@ _SelectionReceived(Widget w, XtPointer client_data, Atom *selection _X_UNUSED,
 
     StartAction(ctx, NULL);
     if (XawTextFormat(ctx, XawFmtWide)) {
-	XTextProperty textprop;
 	wchar_t **wlist;
 	int count;
-
-	textprop.encoding = *type;
-	textprop.value = (unsigned char *)value;
-	textprop.nitems = strlen(value);
-	textprop.format = 8;
+	XTextProperty textprop = {
+	    .encoding = *type,
+	    .value = (unsigned char *)value,
+	    .nitems = strlen(value),
+	    .format = 8
+	};
 
 	if (XwcTextPropertyToTextList(d, &textprop, &wlist, &count)
 	    !=	Success
@@ -1044,14 +1044,15 @@ ConvertSelection(Widget w, Atom *selection, Atom *target, Atom *type,
 	/* Got *value,*length, now in COMPOUND_TEXT format. */
 	if (XawTextFormat(ctx, XawFmtWide)) {
 	    if (*type == XA_STRING) {
-		XTextProperty textprop;
 		wchar_t **wlist;
 		int count;
+		XTextProperty textprop = {
+		    .encoding = XA_COMPOUND_TEXT(d),
+		    .value = (unsigned char *)*value,
+		    .nitems = strlen(*value),
+		    .format = 8
+		};
 
-		textprop.encoding = XA_COMPOUND_TEXT(d);
-		textprop.value = (unsigned char *)*value;
-		textprop.nitems = strlen(*value);
-		textprop.format = 8;
 		if (XwcTextPropertyToTextList(d, &textprop, &wlist, &count)
 		     < Success
 		    || count < 1) {
@@ -1069,14 +1070,15 @@ ConvertSelection(Widget w, Atom *selection, Atom *target, Atom *type,
 		XwcFreeStringList((wchar_t**) wlist);
 	    }
 	    else if (*type == XA_UTF8_STRING(d)) {
-		XTextProperty textprop;
 		char **list;
 		int count;
+		XTextProperty textprop = {
+		    .encoding = XA_COMPOUND_TEXT(d),
+		    .value = (unsigned char *)*value,
+		    .nitems = strlen(*value),
+		    .format = 8
+		};
 
-		textprop.encoding = XA_COMPOUND_TEXT(d);
-		textprop.value = (unsigned char *)*value;
-		textprop.nitems = strlen(*value);
-		textprop.format = 8;
 		if (Xutf8TextPropertyToTextList(d, &textprop, &list, &count)
 		    < Success
 		    || count < 1) {

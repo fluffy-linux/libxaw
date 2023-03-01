@@ -981,11 +981,11 @@ ActionPage(Widget gw, XEvent *event, String *params, Cardinal *num_params)
 	y += pw->panner.knob_y;
 
     if (isin) {				/* if in, then use move */
-	XEvent ev;
-
-	ev.xbutton.type = ButtonPress;
-	ev.xbutton.x = x;
-	ev.xbutton.y = y;
+	XEvent ev = {
+	    .xbutton.type = ButtonPress,
+	    .xbutton.x = x,
+	    .xbutton.y = y
+	};
 	ActionMove(gw, &ev, NULL, &zero);
     }
     else {

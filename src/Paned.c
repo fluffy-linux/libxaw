@@ -792,9 +792,7 @@ static void
 CommitNewLocations(PanedWidget pw)
 {
     Widget *childP;
-    XWindowChanges changes;
-
-    changes.stack_mode = Above;
+    XWindowChanges changes = { .stack_mode = Above };
 
     ForAllPanes(pw, childP) {
 	Pane pane = PaneInfo(*childP);

@@ -280,16 +280,16 @@ XawCvtCompoundTextToString(Display *dpy, XrmValuePtr args _X_UNUSED, Cardinal *n
 			   XrmValue *fromVal, XrmValue *toVal,
 			   XtPointer *cvt_data _X_UNUSED)
 {
-    XTextProperty prop;
     char **list;
     int count;
     static char *mbs = NULL;
     int len;
-
-    prop.value = (unsigned char *)fromVal->addr;
-    prop.encoding = XA_COMPOUND_TEXT(dpy);
-    prop.format = 8;
-    prop.nitems = fromVal->size;
+    XTextProperty prop = {
+	.value = (unsigned char *)fromVal->addr,
+	.encoding = XA_COMPOUND_TEXT(dpy),
+	.format = 8,
+	.nitems = fromVal->size
+    };
 
     if(XmbTextPropertyToTextList(dpy, &prop, &list, &count) < Success) {
 	XtAppWarningMsg(XtDisplayToApplicationContext(dpy),

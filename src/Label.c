@@ -384,12 +384,12 @@ SetTextWidthAndHeight(LabelWidget lw)
 static void
 GetNormalGC(LabelWidget lw)
 {
-    XGCValues	values;
-
-    values.foreground	= lw->label.foreground;
-    values.background	= lw->core.background_pixel;
-    values.font		= lw->label.font->fid;
-    values.graphics_exposures = False;
+    XGCValues	values = {
+	.foreground		= lw->label.foreground,
+	.background		= lw->core.background_pixel,
+	.font			= lw->label.font->fid,
+	.graphics_exposures	= False
+    };
 
     if (lw->simple.international == True)
     /* Since Xmb/wcDrawString eats the font, I must use XtAllocateGC */
@@ -406,17 +406,17 @@ GetNormalGC(LabelWidget lw)
 static void
 GetGrayGC(LabelWidget lw)
 {
-    XGCValues	values;
-
-    values.foreground = lw->label.foreground;
-    values.background = lw->core.background_pixel;
-    values.font	      = lw->label.font->fid;
-    values.fill_style = FillTiled;
-    values.tile       = XmuCreateStippledPixmap(XtScreen((Widget)lw),
-						lw->label.foreground,
-						lw->core.background_pixel,
-						lw->core.depth);
-    values.graphics_exposures = False;
+    XGCValues	values = {
+	.foreground = lw->label.foreground,
+	.background = lw->core.background_pixel,
+	.font	    = lw->label.font->fid,
+	.fill_style = FillTiled,
+	.tile	    = XmuCreateStippledPixmap(XtScreen((Widget)lw),
+					      lw->label.foreground,
+					      lw->core.background_pixel,
+					      lw->core.depth),
+	.graphics_exposures = False
+    };
 
     lw->label.stipple = values.tile;
     if (lw->simple.international == True)

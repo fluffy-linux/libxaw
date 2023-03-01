@@ -497,10 +497,12 @@ TryNewLayout(BoxWidget bbw)
 		    proposed_height = preferred_height;
 		}
 		else {	/* proposed_height != preferred_height */
-		    XtWidgetGeometry constraints, reply;
+		    XtWidgetGeometry constraints = {
+                        .request_mode = CWHeight,
+                        .height = proposed_height
+                    };
+                    XtWidgetGeometry reply;
 
-		    constraints.request_mode = CWHeight;
-		    constraints.height = proposed_height;
 		    (void)XawBoxQueryGeometry((Widget)bbw, &constraints, &reply);
 		    proposed_width = preferred_width;
 		}

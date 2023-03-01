@@ -880,12 +880,14 @@ DlMask(Widget w, XtPointer args _X_UNUSED, XtPointer data,
     XSetRegion(display, xdata->gc, region);
   else if (event)
     {
-      XRectangle rect;
+      XRectangle rect =
+	{
+	  .x = (short)event->xexpose.x,
+	  .y = (short)event->xexpose.y,
+	  .width = (unsigned short)event->xexpose.width,
+	  .height = (unsigned short)event->xexpose.height
+	};
 
-      rect.x = (short)event->xexpose.x;
-      rect.y = (short)event->xexpose.y;
-      rect.width = (unsigned short)event->xexpose.width;
-      rect.height = (unsigned short)event->xexpose.height;
       XSetClipRectangles(display, xdata->gc, 0, 0, &rect, 1, Unsorted);
     }
 }

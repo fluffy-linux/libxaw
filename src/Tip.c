@@ -380,12 +380,13 @@ XawTipSetValues(Widget current, Widget request _X_UNUSED, Widget cnew,
 
     if (curtip->tip.font->fid != newtip->tip.font->fid ||
 	curtip->tip.foreground != newtip->tip.foreground) {
-	XGCValues values;
+	XGCValues values = {
+	    .foreground = newtip->tip.foreground,
+	    .background = newtip->core.background_pixel,
+	    .font = newtip->tip.font->fid,
+	    .graphics_exposures = False
+	};
 
-	values.foreground = newtip->tip.foreground;
-	values.background = newtip->core.background_pixel;
-	values.font = newtip->tip.font->fid;
-	values.graphics_exposures = False;
 	XtReleaseGC(cnew, curtip->tip.gc);
 	newtip->tip.gc = XtAllocateGC(cnew, 0, GCForeground | GCBackground |
 				      GCFont | GCGraphicsExposures, &values,
