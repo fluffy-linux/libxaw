@@ -591,7 +591,6 @@ Scan(Widget w, register XawTextPosition position, XawTextScanType type,
 			if (piece == NULL)	/* Beginning of text */
 			    return (0);
 			ptr = piece->text + piece->used - 1;
-			c = *ptr;
 		    }
 		    else if (ptr >= piece->text + piece->used) {
 			piece = piece->next;

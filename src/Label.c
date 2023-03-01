@@ -358,7 +358,7 @@ SetTextWidthAndHeight(LabelWidget lw)
 			fs->max_bounds.ascent + fs->max_bounds.descent;
 	    }
 	    if (*label) {
-		int width = XTextWidth(fs, label, (int)strlen(label));
+		int width;
 
 		if (lw->label.encoding)
 		    width = XTextWidth16(fs, (XChar2b *)label, (int)(strlen(label) / 2));

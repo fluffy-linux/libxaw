@@ -342,7 +342,7 @@ WidgetClass pannerWidgetClass = (WidgetClass) &pannerClassRec;
 static void
 reset_shadow_gc(PannerWidget pw)
 {
-    XtGCMask valuemask = GCForeground;
+    XtGCMask valuemask;
     XGCValues values;
     unsigned long   pixels[3];
 

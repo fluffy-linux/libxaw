@@ -3073,7 +3073,7 @@ _XawTextClearAndCenterDisplay(TextWidget ctx)
 	left_margin == ctx->text.left_margin) {
 	int insert_line = LineForPosition(ctx, ctx->text.insertPos);
 	int scroll_by = insert_line - (ctx->text.lt.lines >> 1);
-	Boolean clear_to_eol = ctx->text.clear_to_eol;
+	Boolean clear_to_eol;
 
 	XawTextScroll(ctx, scroll_by, 0);
 	SinkClearToBG(ctx->text.sink, 0, 0, XtWidth(ctx), XtHeight(ctx));
