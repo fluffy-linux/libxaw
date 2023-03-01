@@ -489,7 +489,6 @@ void
 XawToggleChangeRadioGroup(Widget w, Widget radio_group)
 {
     ToggleWidget tw = (ToggleWidget)w;
-    RadioGroup *group;
 
     RemoveFromRadioGroup(w);
 
@@ -502,7 +501,9 @@ XawToggleChangeRadioGroup(Widget w, Widget radio_group)
 	XawToggleUnsetCurrent(radio_group);
 
     if (radio_group != NULL) {
-	if ((group = GetRadioGroup(radio_group)) == NULL)
+	RadioGroup *group = GetRadioGroup(radio_group);
+
+	if (group == NULL)
 	    CreateRadioGroup(w, radio_group);
 	else
 	    AddToRadioGroup(group, w);

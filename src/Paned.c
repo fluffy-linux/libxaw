@@ -1041,7 +1041,6 @@ static void
 StartGripAdjustment(PanedWidget pw, Widget grip, Direction dir)
 {
     Widget *childP;
-    Cursor cursor;
 
     pw->paned.whichadd = pw->paned.whichsub = NULL;
 
@@ -1054,6 +1053,8 @@ StartGripAdjustment(PanedWidget pw, Widget grip, Direction dir)
      * Change the cursor
      */
     if (XtIsRealized(grip)) {
+	Cursor cursor;
+
 	if (IsVert(pw)) {
 	    if (dir == UpLeftPane)
 		cursor = pw->paned.adjust_upper_cursor;
@@ -1452,7 +1453,6 @@ ChangeAllGripCursors(PanedWidget pw)
     Widget *childP;
 
     ForAllPanes(pw, childP) {
-	Arg arglist[1];
 	Cursor cursor;
 
 	if ((cursor = pw->paned.grip_cursor) == None) {
@@ -1463,6 +1463,8 @@ ChangeAllGripCursors(PanedWidget pw)
 	}
 
 	if (HasGrip(*childP)) {
+	    Arg arglist[1];
+
 	    XtSetArg(arglist[0], XtNcursor, cursor);
 	    XtSetValues(PaneInfo(*childP)->grip, arglist, 1);
 	}

@@ -385,7 +385,6 @@ draw_it(XtPointer client_data, XtIntervalId *id _X_UNUSED)
 static int
 repaint_window(StripChartWidget w, int left, int width)
 {
-    int i, j;
     int next = w->strip_chart.interval;
     int scale = w->strip_chart.scale;
     int scalewidth = 0;
@@ -424,7 +423,7 @@ repaint_window(StripChartWidget w, int left, int width)
 	    width = NUM_VALUEDATA(w);
 
 	/* Draw data point lines */
-	for (i = left; i < width; i++) {
+	for (int i = left; i < width; i++) {
 	    int y = (int)(XtHeight(w) - (XtHeight(w) * w->strip_chart.valuedata[i])
 				   / w->strip_chart.scale);
 
@@ -433,8 +432,8 @@ repaint_window(StripChartWidget w, int left, int width)
 	}
 
 	/* Draw graph reference lines */
-	for (i = 1; i < w->strip_chart.scale; i++) {
-	    j = i * ((int)XtHeight(w) / w->strip_chart.scale);
+	for (int i = 1; i < w->strip_chart.scale; i++) {
+	    int j = i * ((int)XtHeight(w) / w->strip_chart.scale);
 	    XDrawLine(dpy, win, w->strip_chart.hiGC, left, j, scalewidth, j);
 	}
     }

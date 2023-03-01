@@ -644,13 +644,12 @@ XawLabelSetValues(Widget current, Widget request, Widget cnew,
     LabelWidget curlw = (LabelWidget)current;
     LabelWidget reqlw = (LabelWidget)request;
     LabelWidget newlw = (LabelWidget)cnew;
-    unsigned int i;
     Boolean was_resized = False, redisplay = False, checks[NUM_CHECKS];
 
-    for (i = 0; i < NUM_CHECKS; i++)
+    for (unsigned int i = 0; i < NUM_CHECKS; i++)
 	checks[i] = False;
 
-    for (i = 0; i < *num_args; i++) {
+    for (unsigned int i = 0; i < *num_args; i++) {
 	if (streq(XtNbitmap, args[i].name))
 	    checks[PIXMAP] = True;
 	else if (streq(XtNwidth, args[i].name))

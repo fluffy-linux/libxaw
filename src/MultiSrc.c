@@ -873,10 +873,9 @@ static void
 XawMultiSrcGetValuesHook(Widget w, ArgList args, Cardinal *num_args)
 {
     MultiSrcObject src = (MultiSrcObject)w;
-    unsigned int i;
 
     if (src->multi_src.type == XawAsciiString) {
-	for (i = 0; i < *num_args ; i++) {
+	for (unsigned int i = 0; i < *num_args ; i++) {
 	    if (streq(args[i].name, XtNstring)) {
 		if (src->multi_src.use_string_in_place)
 		    *((char **)args[i].value) = (char *)
@@ -1038,13 +1037,10 @@ Bool
 _XawMultiSaveAsFile(Widget w, _Xconst char* name)
 {
     MultiSrcObject src = (MultiSrcObject)w;
-    char * mb_string;
-    Bool ret;
-
-    mb_string = StorePiecesInString(src);
+    char *mb_string = StorePiecesInString(src);
 
     if (mb_string != 0) {
-	ret = WriteToFile(mb_string, (String)name);
+	Bool ret = WriteToFile(mb_string, (String)name);
 	XtFree(mb_string);
 
 	return (ret);

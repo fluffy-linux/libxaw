@@ -977,8 +977,6 @@ XawAsciiSrcSetValues(Widget current, Widget request _X_UNUSED, Widget cnew,
     AsciiSrcObject src = (AsciiSrcObject)cnew;
     AsciiSrcObject old_src = (AsciiSrcObject)current;
     Bool total_reset = False, string_set = False;
-    FILE *file;
-    unsigned int i;
 
     if (old_src->ascii_src.use_string_in_place
 	!= src->ascii_src.use_string_in_place) {
@@ -989,20 +987,22 @@ XawAsciiSrcSetValues(Widget current, Widget request _X_UNUSED, Widget cnew,
 	    old_src->ascii_src.use_string_in_place;
     }
 
-    for (i = 0; i < *num_args ; i++)
+    for (unsigned int i = 0; i < *num_args ; i++)
 	if (streq(args[i].name, XtNstring)) {
 	    string_set = True;
 	    break;
 	}
 
     if (string_set || (old_src->ascii_src.type != src->ascii_src.type)) {
+	FILE *file;
+
 	RemoveOldStringOrFile(old_src, string_set); /* remove old info */
 	file = InitStringOrFile(src, string_set);   /* Init new info */
 	LoadPieces(src, file, NULL);   /* load new info into internal buffers */
 	if (file != NULL)
 	    fclose(file);
 #ifndef OLDXAW
-	for (i = 0; i < src->text_src.num_text; i++)
+	for (unsigned int i = 0; i < src->text_src.num_text; i++)
 	    /* Tell text widget what happened */
 	    XawTextSetSource(src->text_src.text[i], cnew, 0);
 #else
@@ -1043,10 +1043,9 @@ static void
 XawAsciiSrcGetValuesHook(Widget w, ArgList args, Cardinal *num_args)
 {
     AsciiSrcObject src = (AsciiSrcObject)w;
-    unsigned int i;
 
     if (src->ascii_src.type == XawAsciiString) {
-	for (i = 0; i < *num_args ; i++)
+	for (unsigned int i = 0; i < *num_args ; i++)
 	    if (streq(args[i].name, XtNstring)) {
 		if (src->ascii_src.use_string_in_place)
 		    *((char **)args[i].value) = src->ascii_src.first_piece->text;
@@ -1321,11 +1320,10 @@ WritePiecesToFile(AsciiSrcObject src, String name)
     int fd;
 
     if (src->ascii_src.data_compression) {
-	Piece *tmp;
-
 	piece = src->ascii_src.first_piece;
 	while (piece) {
 	    int bytes = (int)(src->ascii_src.piece_size - piece->used);
+	    Piece *tmp;
 
 	    if (bytes > 0 && (tmp = piece->next) != NULL) {
 		bytes = (XawMin(bytes, tmp->used));
@@ -1407,8 +1405,6 @@ InitStringOrFile(AsciiSrcObject src, Bool newString)
 {
     mode_t open_mode = 0;
     const char *fdopen_mode = NULL;
-    int fd;
-    FILE *file;
 
     if (src->ascii_src.type == XawAsciiString) {
 	if (src->ascii_src.string == NULL)
@@ -1481,8 +1477,12 @@ InitStringOrFile(AsciiSrcObject src, Bool newString)
     }
 
     if (!src->ascii_src.is_tempfile) {
-	if ((fd = open(src->ascii_src.string, (int)open_mode, 0666)) != -1) {
-	    if ((file = fdopen(fd, fdopen_mode))) {
+	int fd = open(src->ascii_src.string, (int)open_mode, 0666);
+
+	if (fd != -1) {
+	    FILE *file = fdopen(fd, fdopen_mode);
+
+	    if (file != NULL) {
 		(void)fseek(file, 0, SEEK_END);
 		src->ascii_src.length = (XawTextPosition)ftell(file);
 		return (file);
@@ -1515,11 +1515,11 @@ LoadPieces(AsciiSrcObject src, FILE *file, char *string)
     if (string == NULL) {
 	if (src->ascii_src.type == XawAsciiFile) {
 	    if (src->ascii_src.length != 0) {
-		int len;
-
 		left = 0;
 		fseek(file, 0, SEEK_SET);
 		while (left < src->ascii_src.length) {
+		    int len;
+
 		    ptr = XtMalloc((unsigned)src->ascii_src.piece_size);
 		    if ((len = (int)fread(ptr, sizeof(unsigned char),
 				     (size_t)src->ascii_src.piece_size, file)) < 0)

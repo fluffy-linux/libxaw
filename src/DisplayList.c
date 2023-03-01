@@ -122,15 +122,12 @@ void
 XawRunDisplayList(Widget w, _XawDisplayList *list,
 		       XEvent *event, Region region)
 {
-  XawDLProc *proc;
-  Cardinal i;
-
   if (!XtIsRealized(w))
     return;
 
-  for (i = 0; i < list->num_procs; i++)
+  for (Cardinal i = 0; i < list->num_procs; i++)
     {
-      proc = list->procs[i];
+      XawDLProc *proc = list->procs[i];
       proc->proc(w, proc->args, proc->data->data, event, region);
     }
 }
@@ -236,8 +233,6 @@ _XawDisplayList *XawCreateDisplayList(String string, Screen *screen,
   char cname[64], fname[64], aname[1024];
   Cardinal i;
   String cp;
-  String fp;
-  String lp;
   int status;
 
   xlibc = XawGetDisplayListClass(xlib);
@@ -264,6 +259,8 @@ _XawDisplayList *XawCreateDisplayList(String string, Screen *screen,
   status = 0;
   while (status != DLEOF)
     {
+      String fp, lp;
+
       lp = cp;
       cp = read_token(cp, fname, sizeof(fname), &status);
 
@@ -448,17 +445,13 @@ XawDisplayListString(_XawDisplayList *dlist)
 void
 XawDestroyDisplayList(_XawDisplayList *dlist)
 {
-  Cardinal i, j;
-  XawDLProc *proc;
-  XawDLData *data;
-
   if (!dlist)
     return;
 
-  for (i = 0; i < dlist->num_procs; i++)
+  for (Cardinal i = 0; i < dlist->num_procs; i++)
     {
-      proc = dlist->procs[i];
-      data = proc->data;
+      XawDLProc *proc = dlist->procs[i];
+      XawDLData *data = proc->data;
 
       if (data)
 	{
@@ -479,7 +472,7 @@ XawDestroyDisplayList(_XawDisplayList *dlist)
 	    }
 	}
 
-      for (j = 0; j < proc->num_params; j++)
+      for (Cardinal j = 0; j < proc->num_params; j++)
 	XtFree((char *)proc->params[j]);
       if (proc->num_params)
 	XtFree((char *)proc->params);
@@ -707,7 +700,6 @@ DlXPoints(Widget w, XtPointer args, XtPointer data, int id)
 {
   XawDLPositionPtr *pos_ptr = (XawDLPositionPtr *)args;
   XawXlibData *xdata = (XawXlibData *)data;
-  XawDLPosition *pos;
   XPoint points_buf[16];
   XPoint *points;
   Display *display;
@@ -719,7 +711,7 @@ DlXPoints(Widget w, XtPointer args, XtPointer data, int id)
 
   for (i = j = 0; i < num_points; i++, j = i << 1)
     {
-      pos = &pos_ptr->pos[j];
+      XawDLPosition *pos = &pos_ptr->pos[j];
       points[i].x = X_ARG(pos[0]);
       points[i].y = Y_ARG(pos[1]);
     }
@@ -938,7 +930,6 @@ DlDrawSegments(Widget w, XtPointer args, XtPointer data,
 {
   XawDLPositionPtr *pos_ptr = (XawDLPositionPtr *)args;
   XawXlibData *xdata = (XawXlibData *)data;
-  XawDLPosition *pos;
   XSegment *segments;
   XSegment segments_buf[8];
   Display *display;
@@ -950,7 +941,7 @@ DlDrawSegments(Widget w, XtPointer args, XtPointer data,
 
   for (i = j = 0; i < num_segments; i++, j = i << 2)
     {
-      pos = &pos_ptr->pos[j];
+      XawDLPosition *pos = &pos_ptr->pos[j];
       segments[i].x1 = X_ARG(pos[0]);
       segments[i].y1 = Y_ARG(pos[1]);
       segments[i].x2 = X_ARG(pos[2]);
@@ -1323,10 +1314,8 @@ DlClipRectangles(Widget w, XtPointer args, XtPointer data,
 {
   XawDLPositionPtr *pos_ptr = (XawDLPositionPtr *)args;
   XawXlibData *xdata = (XawXlibData *)data;
-  XawDLPosition *pos;
   XRectangle *rects;
   XRectangle rects_buf[8];
-  Position x1, y1, x2, y2;
   Cardinal num_rects, i, j;
 
   num_rects = pos_ptr->num_pos>>2;
@@ -1334,11 +1323,11 @@ DlClipRectangles(Widget w, XtPointer args, XtPointer data,
 
   for (i = j = 0; i < num_rects; i++, j = i << 2)
     {
-      pos = &pos_ptr->pos[j];
-      x1 = X_ARG(pos[0]);
-      y1 = Y_ARG(pos[1]);
-      x2 = X_ARG(pos[2]);
-      y2 = Y_ARG(pos[3]);
+      XawDLPosition *pos = &pos_ptr->pos[j];
+      Position x1 = X_ARG(pos[0]);
+      Position y1 = Y_ARG(pos[1]);
+      Position x2 = X_ARG(pos[2]);
+      Position y2 = Y_ARG(pos[3]);
       rects[i].x = XawMin(x1, x2);
       rects[i].y = XawMin(y1, y2);
       rects[i].width = (unsigned short)(XawMax(x1, x2) - rects[i].x);

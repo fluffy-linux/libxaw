@@ -353,7 +353,6 @@ GetGCs(Widget w)
 static void
 CalculatedValues(Widget w)
 {
-    int i, len;
     ListWidget lw = (ListWidget)w;
 
     /* If list is NULL then the list will just be the name of the widget */
@@ -371,7 +370,9 @@ CalculatedValues(Widget w)
     if (LongestFree(lw)) {
 	lw->list.longest = 0; /* so it will accumulate real longest below */
 
-	for (i = 0 ; i < lw->list.nitems; i++) {
+	for (int i = 0 ; i < lw->list.nitems; i++) {
+	    int len;
+
 	    if (lw->simple.international == True)
 		len = XmbTextEscapement(lw->list.fontset, lw->list.list[i],
 					(int)strlen(lw->list.list[i]));

@@ -151,15 +151,16 @@ static Cardinal num_variable_list;
 Bool
 XawParseBoolean(Widget w, String param, XEvent *event, Bool *succeed)
 {
-  char *tmp = (char *)param;
-  int value;
-
   if (!param)
     return (False);
+  else
+    {
+      char *tmp = (char *)param;
+      int value = (int) strtod(param, &tmp);
 
-  value = (int)strtod(param, &tmp);
-  if (*tmp == '\0')
-    return (value);
+      if (*tmp == '\0')
+        return (value);
+    }
 
   if (XmuCompareISOLatin1(param, "true") == 0
       || XmuCompareISOLatin1(param, "yes") == 0
@@ -188,7 +189,6 @@ Bool
 XawBooleanExpression(Widget w, String param, XEvent *event)
 {
   XawEvalInfo info;
-  Bool retval;
 
   if (!param)
     return (False);
@@ -215,16 +215,18 @@ XawBooleanExpression(Widget w, String param, XEvent *event)
   (void)get_token(&info);
   if (info.token == ERROR)
     return (False);
-  retval = expr(&info);
+  else
+    {
+      Bool retval = expr(&info);
 
-  return (info.token != ERROR ? retval : False);
+      return (info.token != ERROR ? retval : False);
+    }
 }
 
 static int
 get_token(XawEvalInfo *info)
 {
   int ch;
-  char *p, name[256];
 
   info->lp = info->cp;
 
@@ -248,7 +250,8 @@ get_token(XawEvalInfo *info)
     {
       Bool succeed = True;
 
-      p = info->cp - 1;
+      char *p = info->cp - 1;
+      char name[256];
 
       while ((ch = *info->cp) && (isalnum(ch) || ch == '_'))
 	++info->cp;
@@ -499,8 +502,6 @@ XawGetValuesAction(Widget w, XEvent *event,
 {
   XawActionResList *rlist;
   XawActionVarList *vlist;
-  String value;
-  Cardinal count;
 
   if (!(*num_params & 1))
     {
@@ -513,9 +514,10 @@ XawGetValuesAction(Widget w, XEvent *event,
   rlist = XawGetActionResList(XtClass(w));
   vlist = XawGetActionVarList(w);
 
-  for (count = 1; count < *num_params; count += 2)
+  for (Cardinal count = 1; count < *num_params; count += 2)
     {
-      if ((value = XawConvertActionRes(rlist, w, params[count + 1])) == NULL)
+      String value = XawConvertActionRes(rlist, w, params[count + 1]);
+      if (value == NULL)
 	continue;
       XawDeclareActionVar(vlist, params[count], value);
     }
@@ -526,7 +528,6 @@ XawDeclareAction(Widget w, XEvent *event,
 		 String *params, Cardinal *num_params)
 {
   XawActionVarList *vlist;
-  Cardinal count;
 
   if (!(*num_params & 1))
     {
@@ -538,7 +539,7 @@ XawDeclareAction(Widget w, XEvent *event,
 
   vlist = XawGetActionVarList(w);
 
-  for (count = 1; count < *num_params; count += 2)
+  for (Cardinal count = 1; count < *num_params; count += 2)
     XawDeclareActionVar(vlist, params[count], params[count + 1]);
 }
 
@@ -865,11 +866,9 @@ _XawFindActionRes(XawActionResList *list, Widget detail, String name)
 static char *
 _XawEscapeActionVarValue(String value)
 {
-  char * escape;
-
   if (value[0] == '$' || value[0] == '\\')
     {
-      escape = XtMalloc((Cardinal)strlen(value) + 2);
+      char *escape = XtMalloc((Cardinal)strlen(value) + 2);
       escape[0] = '\\';
       strcpy(escape + 1, value);
       return (escape);
@@ -881,11 +880,9 @@ _XawEscapeActionVarValue(String value)
 static char *
 _XawUnescapeActionVarValue(String value)
 {
-  char * unescape;
-
   if (value[0] == '\\')
     {
-      unescape = XtMalloc((Cardinal)strlen(value));
+      char *unescape = XtMalloc((Cardinal)strlen(value));
       strcpy(unescape, value + 1);
       return (unescape);
     }
