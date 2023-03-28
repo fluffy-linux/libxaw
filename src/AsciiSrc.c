@@ -55,6 +55,10 @@ in this Software without prior written authorization from The Open Group.
 #include <sys/stat.h>
 #include <fcntl.h>
 
+#ifndef O_CLOEXEC
+#define O_CLOEXEC 0
+#endif
+
 #if (defined(ASCII_STRING) || defined(ASCII_DISK))
 #include <X11/Xaw/AsciiText.h>		/* for Widget Classes */
 #endif
@@ -1280,7 +1284,7 @@ WriteToFile(String string, String name, unsigned length)
 {
     int fd;
 
-    if ((fd = creat(name, 0666)) == -1)
+    if ((fd = open(name, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0666)) == -1)
 	return (False);
 
     if (write(fd, string, length) == -1) {
@@ -1337,7 +1341,7 @@ WritePiecesToFile(AsciiSrcObject src, String name)
 	}
     }
 
-    if ((fd = creat(name, 0666)) == -1)
+    if ((fd = open(name, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0666)) == -1)
 	return (False);
 
     for (piece = src->ascii_src.first_piece; piece; piece = piece->next)
@@ -1443,7 +1447,7 @@ InitStringOrFile(AsciiSrcObject src, Bool newString)
 		XtErrorMsg("NoFile", "asciiSourceCreate", "XawError",
 			   "Creating a read only disk widget and no file specified.",
 			   NULL, NULL);
-	    open_mode = O_RDONLY;
+	    open_mode = O_RDONLY | O_CLOEXEC;
 	    fdopen_mode = "r";
 	    break;
 	case XawtextAppend:
@@ -1453,9 +1457,9 @@ InitStringOrFile(AsciiSrcObject src, Bool newString)
 		src->ascii_src.is_tempfile = True;
 	    }
 	    else {
-/* O_NOFOLLOW is a FreeBSD & Linux extension */
+/* O_NOFOLLOW was a FreeBSD & Linux extension, now adopted by POSIX */
 #ifdef O_NOFOLLOW
-		open_mode = O_RDWR | O_NOFOLLOW;
+		open_mode = O_RDWR | O_NOFOLLOW | O_CLOEXEC;
 #else
 		open_mode = O_RDWR; /* unsafe; subject to race conditions */
 #endif /* O_NOFOLLOW */
