@@ -3,7 +3,7 @@ CC=gcc
 CFLAGS=-Wall -g -I/usr/include/X11
 LDFLAGS=-L.
 LOADLIBES= -lX11 -lXt -lXaw 
-FILES=viewport toggle strip scrollbar repeater pane menu list 
+FILES=viewport toggle strip scrollbar repeater pane menu list xawhisto
 
 all: $(FILES)
 

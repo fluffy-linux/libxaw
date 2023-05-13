@@ -48,4 +48,7 @@ toggle
 	select, unselect one of many buttons
 
 viewport
-	shrink the window, select any of the buttons 
+	shrink the window, select any of the buttons
+
+xawhisto
+    use the scollbar to show a value
