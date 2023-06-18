@@ -52,3 +52,6 @@ viewport
 
 xawhisto
     use the scollbar to show a value
+
+simple
+    use the simple widget to show the xlogo, needs libXmu
