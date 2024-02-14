@@ -42,10 +42,6 @@ in this Software without prior written authorization from The Open Group.
 #include <ctype.h>
 #endif
 
-#ifdef QNX4
-#define toascii( c ) ((unsigned)(c) & 0x007f)
-#endif
-
 #include <stdlib.h>
 
 #ifdef USE_XWCHAR_STRING
