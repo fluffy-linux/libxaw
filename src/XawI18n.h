@@ -42,13 +42,6 @@ in this Software without prior written authorization from The Open Group.
 #include <ctype.h>
 #endif
 
-#ifdef sony
-#ifndef SVR4
-#include <jctype.h>
-#define iswspace(c) jisspace(c)
-#endif
-#endif
-
 #ifdef QNX4
 #define toascii( c ) ((unsigned)(c) & 0x007f)
 #endif
