@@ -42,14 +42,6 @@ in this Software without prior written authorization from The Open Group.
 #include <ctype.h>
 #endif
 
-#ifdef NCR
-#define iswspace(c) _Xaw_iswspace(c)
-int _Xaw_iswspace
-(
- wchar_t		c
- );
-#endif
-
 #ifdef sony
 #ifndef SVR4
 #include <jctype.h>
