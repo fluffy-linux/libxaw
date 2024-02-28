@@ -174,6 +174,9 @@ DialogClassRec dialogClassRec = {
   /* form */
   {
     XtInheritLayout,			/* layout */
+#ifndef OLDXAW
+    NULL,
+#endif
   },
   /* dialog */
   {

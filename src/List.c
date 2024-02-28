@@ -300,10 +300,15 @@ ListClassRec listClassRec = {
     NULL,				/* callback_private */
     defaultTranslations,		/* tm_table */
     XawListQueryGeometry,		/* query_geometry */
+    NULL,				/* display_accelerator */
+    NULL,				/* extension */
   },
   /* simple */
   {
     XtInheritChangeSensitive,		/* change_sensitive */
+#ifndef OLDXAW
+    NULL,
+#endif
   },
   /* list */
   {

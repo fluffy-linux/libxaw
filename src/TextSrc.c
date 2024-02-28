@@ -231,6 +231,9 @@ TextSrcClassRec textSrcClassRec = {
     Search,				/* Search */
     SetSelection,			/* SetSelection */
     ConvertSelection,			/* ConvertSelection */
+#ifndef OLDXAW
+    NULL,				/* extension */
+#endif
   },
 };
 

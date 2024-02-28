@@ -244,6 +244,9 @@ AsciiSrcClassRec asciiSrcClassRec = {
     Search,				/* Search */
     XtInheritSetSelection,		/* SetSelection */
     XtInheritConvertSelection,		/* ConvertSelection */
+#ifndef OLDXAW
+    NULL,
+#endif
   },
   /* ascii_src */
   {

@@ -128,7 +128,10 @@ MenuButtonClassRec menuButtonClassRec = {
   },
   /* simple */
   {
-    XtInheritChangeSensitive		/* change_sensitive	  */
+    XtInheritChangeSensitive,		/* change_sensitive	  */
+#ifndef OLDXAW
+    NULL,
+#endif
   },
   /* label */
   {

@@ -216,6 +216,9 @@ ViewportClassRec viewportClassRec = {
   /* form */
   {
     Layout,				/* layout */
+#ifndef OLDXAW
+    NULL,
+#endif
   },
   /* viewport */
   {

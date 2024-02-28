@@ -198,6 +198,9 @@ TextSinkClassRec textSinkClassRec = {
     MaxHeight,				/* MaxHeight */
     SetTabs,				/* SetTabs */
     GetCursorBounds,			/* GetCursorBounds */
+#ifndef OLDXAW
+    NULL,
+#endif
   },
 };
 

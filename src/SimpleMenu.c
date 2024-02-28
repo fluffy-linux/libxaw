@@ -272,6 +272,9 @@ static CompositeClassExtensionRec extension_rec = {
   XtCompositeExtensionVersion,		/* version */
   sizeof(CompositeClassExtensionRec),	/* record_size */
   True,					/* accepts_objects */
+#ifndef OLDXAW
+  False,				/* allows_change_managed_set */
+#endif
 };
 
 #define Superclass	(&overrideShellClassRec)

@@ -212,6 +212,7 @@ MultiSinkClassRec multiSinkClassRec = {
     MaxHeight,				/* MaxHeight */
     SetTabs,				/* SetTabs */
     GetCursorBounds,			/* GetCursorBounds */
+    NULL,				/* extension */
   },
   /* multi_sink */
   {

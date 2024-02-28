@@ -466,6 +466,10 @@ PanedClassRec panedClassRec = {
     XawPanedPaneSetValues,		/* set_values */
     NULL,				/* extension */
   },
+  /* paned */
+  {
+    NULL,				/* extension */
+  }
 };
 
 WidgetClass panedWidgetClass = (WidgetClass)&panedClassRec;
