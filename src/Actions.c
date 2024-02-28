@@ -502,6 +502,7 @@ XawGetValuesAction(Widget w, XEvent *event,
 {
   XawActionResList *rlist;
   XawActionVarList *vlist;
+  Cardinal count;
 
   if (!(*num_params & 1))
     {
@@ -514,7 +515,7 @@ XawGetValuesAction(Widget w, XEvent *event,
   rlist = XawGetActionResList(XtClass(w));
   vlist = XawGetActionVarList(w);
 
-  for (Cardinal count = 1; count < *num_params; count += 2)
+  for (count = 1; count < *num_params; count += 2)
     {
       String value = XawConvertActionRes(rlist, w, params[count + 1]);
       if (value == NULL)
@@ -528,6 +529,7 @@ XawDeclareAction(Widget w, XEvent *event,
 		 String *params, Cardinal *num_params)
 {
   XawActionVarList *vlist;
+  Cardinal count;
 
   if (!(*num_params & 1))
     {
@@ -539,7 +541,7 @@ XawDeclareAction(Widget w, XEvent *event,
 
   vlist = XawGetActionVarList(w);
 
-  for (Cardinal count = 1; count < *num_params; count += 2)
+  for (count = 1; count < *num_params; count += 2)
     XawDeclareActionVar(vlist, params[count], params[count + 1]);
 }
 

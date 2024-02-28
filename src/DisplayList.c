@@ -122,10 +122,12 @@ void
 XawRunDisplayList(Widget w, _XawDisplayList *list,
 		       XEvent *event, Region region)
 {
+  Cardinal i;
+
   if (!XtIsRealized(w))
     return;
 
-  for (Cardinal i = 0; i < list->num_procs; i++)
+  for (i = 0; i < list->num_procs; i++)
     {
       XawDLProc *proc = list->procs[i];
       proc->proc(w, proc->args, proc->data->data, event, region);
@@ -445,10 +447,12 @@ XawDisplayListString(_XawDisplayList *dlist)
 void
 XawDestroyDisplayList(_XawDisplayList *dlist)
 {
+  Cardinal i, j;
+
   if (!dlist)
     return;
 
-  for (Cardinal i = 0; i < dlist->num_procs; i++)
+  for (i = 0; i < dlist->num_procs; i++)
     {
       XawDLProc *proc = dlist->procs[i];
       XawDLData *data = proc->data;
@@ -472,7 +476,7 @@ XawDestroyDisplayList(_XawDisplayList *dlist)
 	    }
 	}
 
-      for (Cardinal j = 0; j < proc->num_params; j++)
+      for (j = 0; j < proc->num_params; j++)
 	XtFree((char *)proc->params[j]);
       if (proc->num_params)
 	XtFree((char *)proc->params);

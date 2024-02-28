@@ -354,6 +354,7 @@ static void
 CalculatedValues(Widget w)
 {
     ListWidget lw = (ListWidget)w;
+    int i;
 
     /* If list is NULL then the list will just be the name of the widget */
     if (lw->list.list == NULL) {
@@ -370,7 +371,7 @@ CalculatedValues(Widget w)
     if (LongestFree(lw)) {
 	lw->list.longest = 0; /* so it will accumulate real longest below */
 
-	for (int i = 0 ; i < lw->list.nitems; i++) {
+	for (i = 0 ; i < lw->list.nitems; i++) {
 	    int len;
 
 	    if (lw->simple.international == True)

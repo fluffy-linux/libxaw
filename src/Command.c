@@ -562,8 +562,9 @@ static void
 XawCommandGetValuesHook(Widget w, ArgList args, Cardinal *num_args)
 {
     CommandWidget cbw = (CommandWidget)w;
+    Cardinal i;
 
-    for (unsigned int i = 0; i < *num_args; i++) {
+    for (i = 0; i < *num_args; i++) {
 	if (STR_EQUAL(args[i].name, XtNforeground))
 	    *((String*)args[i].value) = cbw->command.set ?
 		(String)cbw->core.background_pixel : (String)cbw->label.foreground;

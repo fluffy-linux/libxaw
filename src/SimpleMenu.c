@@ -1306,7 +1306,9 @@ AddPositionAction(XtAppContext app_con, XPointer data _X_UNUSED)
 static Widget
 FindMenu(Widget widget, String name)
 {
-    for (Widget w = widget; w != NULL; w = XtParent(w)) {
+    Widget w;
+
+    for (w = widget; w != NULL; w = XtParent(w)) {
 	Widget menu = XtNameToWidget(w, name);
 
 	if (menu != NULL)

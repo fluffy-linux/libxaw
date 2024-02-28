@@ -285,6 +285,7 @@ delete_node(Widget parent, Widget node)
 {
     TreeConstraints pc;
     int pos;
+    int i;
 
     /*
      * Make sure the parent exists.
@@ -310,7 +311,7 @@ delete_node(Widget parent, Widget node)
      * Fill in the gap left by the sub_node.
      * Zero the last slot for good luck.
      */
-    for (int i = pos; i < pc->tree.n_children; i++)
+    for (i = pos; i < pc->tree.n_children; i++)
       pc->tree.children[i] = pc->tree.children[i+1];
 
     pc->tree.children[pc->tree.n_children] = NULL;
@@ -516,6 +517,7 @@ XawTreeConstraintDestroy(Widget w)
 {
     TreeConstraints tc = TREE_CONSTRAINT(w);
     TreeWidget tw = (TreeWidget) XtParent(w);
+    int i;
 
     /*
      * Remove the widget from its parent's sub-nodes list and
@@ -530,7 +532,7 @@ XawTreeConstraintDestroy(Widget w)
     }
 
     delete_node (tc->tree.parent, (Widget) w);
-    for (int i = 0; i< tc->tree.n_children; i++)
+    for (i = 0; i< tc->tree.n_children; i++)
       insert_node (tc->tree.parent, tc->tree.children[i]);
 
     layout_tree ((TreeWidget) (w->core.parent), FALSE);
@@ -588,6 +590,8 @@ static void
 XawTreeRedisplay(Widget gw, XEvent *event _X_UNUSED, Region region _X_UNUSED)
 {
     TreeWidget tw = (TreeWidget) gw;
+    Cardinal i;
+    int j;
 
 #ifndef OLDXAW
     if (tw->tree.display_list)
@@ -601,7 +605,7 @@ XawTreeRedisplay(Widget gw, XEvent *event _X_UNUSED, Region region _X_UNUSED)
 	Display *dpy = XtDisplay (tw);
 	Window w = XtWindow (tw);
 
-	for (Cardinal i = 0; i < tw->composite.num_children; i++) {
+	for (i = 0; i < tw->composite.num_children; i++) {
 	    Widget child = tw->composite.children[i];
 	    TreeConstraints tc = TREE_CONSTRAINT(child);
 
@@ -628,7 +632,7 @@ XawTreeRedisplay(Widget gw, XEvent *event _X_UNUSED, Region region _X_UNUSED)
 		    break;
 		}
 
-		for (int j = 0; j < tc->tree.n_children; j++) {
+		for (j = 0; j < tc->tree.n_children; j++) {
 		    Widget k = tc->tree.children[j];
 		    GC gc = (tc->tree.gc ? tc->tree.gc : tw->tree.gc);
 
@@ -724,6 +728,7 @@ compute_bounding_box_subtree(TreeWidget tree, Widget w, int depth)
     Bool horiz = IsHorizontal (tree);
     Dimension newwidth, newheight;
     Dimension bw2 = (Dimension)(w->core.border_width * 2);
+    int i;
 
     /*
      * Set the max-size per level.
@@ -752,7 +757,7 @@ compute_bounding_box_subtree(TreeWidget tree, Widget w, int depth)
      */
     newwidth = 0;
     newheight = 0;
-    for (int i = 0; i < tc->tree.n_children; i++) {
+    for (i = 0; i < tc->tree.n_children; i++) {
 	Widget child = tc->tree.children[i];
 	TreeConstraints cc = TREE_CONSTRAINT(child);
 
@@ -792,6 +797,7 @@ set_positions(TreeWidget tw, Widget w, int level)
 {
     if (w) {
 	TreeConstraints tc = TREE_CONSTRAINT(w);
+	int i;
 
 	if (level > 0) {
 	    /*
@@ -818,7 +824,7 @@ set_positions(TreeWidget tw, Widget w, int level)
 	/*
 	 * Set the positions of all children.
 	 */
-	for (int i = 0; i < tc->tree.n_children; i++)
+	for (i = 0; i < tc->tree.n_children; i++)
 	  set_positions (tw, tc->tree.children[i], level + 1);
     }
 }
@@ -835,7 +841,7 @@ arrange_subtree(TreeWidget tree, Widget w, int depth, int x, int y)
     Dimension tmp;
     Dimension bw2 = (Dimension)(w->core.border_width * 2);
     Bool relayout = True;
-
+    int i;
 
     /*
      * If no children, then just lay out where requested.
@@ -881,7 +887,7 @@ arrange_subtree(TreeWidget tree, Widget w, int depth, int x, int y)
 	if (depth > 0) newy += tree->tree.vpad;
     }
 
-    for (int i = 0; i < tc->tree.n_children; i++) {
+    for (i = 0; i < tc->tree.n_children; i++) {
 	TreeConstraints cc;
 
 	child = tc->tree.children[i];	/* last value is used outside loop */

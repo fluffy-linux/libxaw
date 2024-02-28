@@ -359,8 +359,9 @@ XawDialogGetValuesHook(Widget w, ArgList args, Cardinal *num_args)
     Arg a[1];
     char * s;
     DialogWidget src = (DialogWidget)w;
+    Cardinal i;
 
-    for (unsigned int i = 0; i < *num_args; i++) {
+    for (i = 0; i < *num_args; i++) {
 	if (streq(args[i].name, XtNvalue)) {
 	    XtSetArg(a[0], XtNstring, &s);
 	    XtGetValues(src->dialog.valueW, a, 1);

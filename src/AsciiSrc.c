@@ -977,6 +977,7 @@ XawAsciiSrcSetValues(Widget current, Widget request _X_UNUSED, Widget cnew,
     AsciiSrcObject src = (AsciiSrcObject)cnew;
     AsciiSrcObject old_src = (AsciiSrcObject)current;
     Bool total_reset = False, string_set = False;
+    Cardinal i;
 
     if (old_src->ascii_src.use_string_in_place
 	!= src->ascii_src.use_string_in_place) {
@@ -987,7 +988,7 @@ XawAsciiSrcSetValues(Widget current, Widget request _X_UNUSED, Widget cnew,
 	    old_src->ascii_src.use_string_in_place;
     }
 
-    for (unsigned int i = 0; i < *num_args ; i++)
+    for (i = 0; i < *num_args ; i++)
 	if (streq(args[i].name, XtNstring)) {
 	    string_set = True;
 	    break;
@@ -1002,7 +1003,7 @@ XawAsciiSrcSetValues(Widget current, Widget request _X_UNUSED, Widget cnew,
 	if (file != NULL)
 	    fclose(file);
 #ifndef OLDXAW
-	for (unsigned int i = 0; i < src->text_src.num_text; i++)
+	for (i = 0; i < src->text_src.num_text; i++)
 	    /* Tell text widget what happened */
 	    XawTextSetSource(src->text_src.text[i], cnew, 0);
 #else
@@ -1043,9 +1044,10 @@ static void
 XawAsciiSrcGetValuesHook(Widget w, ArgList args, Cardinal *num_args)
 {
     AsciiSrcObject src = (AsciiSrcObject)w;
+    Cardinal i;
 
     if (src->ascii_src.type == XawAsciiString) {
-	for (unsigned int i = 0; i < *num_args ; i++)
+	for (i = 0; i < *num_args ; i++)
 	    if (streq(args[i].name, XtNstring)) {
 		if (src->ascii_src.use_string_in_place)
 		    *((char **)args[i].value) = src->ascii_src.first_piece->text;

@@ -299,12 +299,13 @@ GetTextWidth(TextWidget ctx, int current_width, XFontStruct *font,
     int width = 0;
     XawTextBlock block;
     XawTextPosition pos = from;
+    int i;
 
     while (length > 0) {
 	pos = XawTextSourceRead(ctx->text.source, from, &block, length);
 	length = (int)(length - (pos - from));
 	from = pos;
-	for (int i = 0; i < block.length; i++)
+	for (i = 0; i < block.length; i++)
 	    width += CharWidth((AsciiSinkObject)ctx->text.sink, font,
 			       current_width + width,
 			       (unsigned char)block.ptr[i]);

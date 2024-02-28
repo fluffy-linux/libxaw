@@ -2693,6 +2693,7 @@ OldDisplayText(Widget w, XawTextPosition left, XawTextPosition right)
     XmuArea *clip = NULL;
     Bool cleol = ctx->text.clear_to_eol;
     Bool has_selection = ctx->text.s.right > ctx->text.s.left;
+    XawTextPosition start;
 
     left = left < ctx->text.lt.top ? ctx->text.lt.top : left;
 
@@ -2705,7 +2706,7 @@ OldDisplayText(Widget w, XawTextPosition left, XawTextPosition right)
     if (cleol)
 	clip = XmuCreateArea();
 
-    for (XawTextPosition start = left;
+    for (start = left;
 	 start < right && line < ctx->text.lt.lines; line++) {
 	XawTextPosition end, final;
 
@@ -2771,6 +2772,7 @@ DisplayText(Widget w, XawTextPosition left, XawTextPosition right)
     Bool cleol = ctx->text.clear_to_eol;
     Bool has_selection = ctx->text.s.right > ctx->text.s.left;
     XawTextPaintList *paint_list;
+    XawTextPosition from;
 
     left = left < ctx->text.lt.top ? ctx->text.lt.top : left;
 
@@ -2784,7 +2786,7 @@ DisplayText(Widget w, XawTextPosition left, XawTextPosition right)
 
     paint_list = ((TextSinkObject)ctx->text.sink)->text_sink.paint;
 
-    for (XawTextPosition from = left;
+    for (from = left;
 	 from < right && line < ctx->text.lt.lines; line++) {
 	XawTextPosition to = ctx->text.lt.info[line + 1].position;
 

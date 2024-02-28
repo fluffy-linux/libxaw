@@ -872,9 +872,10 @@ static void
 XawMultiSrcGetValuesHook(Widget w, ArgList args, Cardinal *num_args)
 {
     MultiSrcObject src = (MultiSrcObject)w;
+    Cardinal i;
 
     if (src->multi_src.type == XawAsciiString) {
-	for (unsigned int i = 0; i < *num_args ; i++) {
+	for (i = 0; i < *num_args ; i++) {
 	    if (streq(args[i].name, XtNstring)) {
 		if (src->multi_src.use_string_in_place)
 		    *((char **)args[i].value) = (char *)

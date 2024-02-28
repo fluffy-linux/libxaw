@@ -388,6 +388,7 @@ repaint_window(StripChartWidget w, int left, int width)
     int next = w->strip_chart.interval;
     int scale = w->strip_chart.scale;
     int scalewidth = 0;
+    int i;
 
     /* Compute the minimum scale required to graph the data, but don't go
        lower than min_scale */
@@ -423,7 +424,7 @@ repaint_window(StripChartWidget w, int left, int width)
 	    width = NUM_VALUEDATA(w);
 
 	/* Draw data point lines */
-	for (int i = left; i < width; i++) {
+	for (i = left; i < width; i++) {
 	    int y = (int)(XtHeight(w) - (XtHeight(w) * w->strip_chart.valuedata[i])
 				   / w->strip_chart.scale);
 
@@ -432,7 +433,7 @@ repaint_window(StripChartWidget w, int left, int width)
 	}
 
 	/* Draw graph reference lines */
-	for (int i = 1; i < w->strip_chart.scale; i++) {
+	for (i = 1; i < w->strip_chart.scale; i++) {
 	    int j = i * ((int)XtHeight(w) / w->strip_chart.scale);
 	    XDrawLine(dpy, win, w->strip_chart.hiGC, left, j, scalewidth, j);
 	}
