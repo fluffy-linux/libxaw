@@ -297,12 +297,12 @@ GetTextWidth(TextWidget ctx, int current_width, XFontStruct *font,
 	     XawTextPosition from, int length)
 {
     int width = 0;
-    XawTextBlock block;
-    XawTextPosition pos = from;
-    int i;
 
     while (length > 0) {
-	pos = XawTextSourceRead(ctx->text.source, from, &block, length);
+	int i;
+	XawTextBlock block;
+	XawTextPosition pos = XawTextSourceRead(ctx->text.source, from, &block, length);
+
 	length = (int)(length - (pos - from));
 	from = pos;
 	for (i = 0; i < block.length; i++)
@@ -438,7 +438,7 @@ AsciiPreparePaint(Widget w, int y, int line,
 
     TextWidget ctx = (TextWidget)XtParent(w);
     AsciiSinkObject sink = (AsciiSinkObject)ctx->text.sink;
-    XawTextPosition left, right, pos, pos2, tmp, length;
+    XawTextPosition left, right, pos, tmp, length;
     XawTextAnchor *anchor;
     XawTextEntity *entity;
     XawTextProperty *property;
@@ -573,9 +573,8 @@ AsciiPreparePaint(Widget w, int y, int line,
 	paint->length = 0;
 	segment.x1 = x;
 
-	pos2 = tmp;
 	while (length > 0) {
-	    pos2 = XawTextSourceRead(ctx->text.source, tmp, &block, (int)length);
+	    XawTextPosition pos2 = XawTextSourceRead(ctx->text.source, tmp, &block, (int)length);
 	    length = pos - pos2;
 	    tmp = pos2;
 	    for (i = 0; i < block.length; i++) {

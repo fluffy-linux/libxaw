@@ -834,7 +834,6 @@ static void
 arrange_subtree(TreeWidget tree, Widget w, int depth, int x, int y)
 {
     TreeConstraints tc = TREE_CONSTRAINT(w);  /* info attached to all kids */
-    TreeConstraints firstcc, lastcc;
     int newx, newy;
     Bool horiz = IsHorizontal (tree);
     Widget child = NULL;
@@ -906,8 +905,8 @@ arrange_subtree(TreeWidget tree, Widget w, int depth, int x, int y)
      */
     if (relayout) {
 	Position adjusted;
-	firstcc = TREE_CONSTRAINT (tc->tree.children[0]);
-	lastcc = TREE_CONSTRAINT (child);
+	TreeConstraints firstcc = TREE_CONSTRAINT (tc->tree.children[0]);
+	TreeConstraints lastcc = TREE_CONSTRAINT (child);
 
 	/* Adjustments are disallowed if they result in a position above
          * or to the left of the originally requested position, because

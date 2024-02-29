@@ -318,7 +318,7 @@ static void
 draw_it(XtPointer client_data, XtIntervalId *id _X_UNUSED)
 {
     StripChartWidget w = (StripChartWidget)client_data;
-    double value;
+    double value = 0.0;
 
     if (w->strip_chart.update > 0)
 	w->strip_chart.interval_id =
@@ -388,7 +388,6 @@ repaint_window(StripChartWidget w, int left, int width)
     int next = w->strip_chart.interval;
     int scale = w->strip_chart.scale;
     int scalewidth = 0;
-    int i;
 
     /* Compute the minimum scale required to graph the data, but don't go
        lower than min_scale */
@@ -410,6 +409,7 @@ repaint_window(StripChartWidget w, int left, int width)
     }
 
     if (XtIsRealized((Widget)w)) {
+	int i;
 	Display *dpy = XtDisplay(w);
 	Window win = XtWindow(w);
 

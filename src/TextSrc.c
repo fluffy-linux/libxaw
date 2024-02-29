@@ -1358,7 +1358,6 @@ static void
 UndoGC(XawTextUndo *undo)
 {
     XawTextUndoList *head = undo->head, *redo = head->redo;
-    unsigned i;
 
     if (head == undo->pointer || head == undo->end_mark
 	|| undo->l_no_change == NULL
@@ -1370,6 +1369,8 @@ UndoGC(XawTextUndo *undo)
 
     --head->left->refcount;
     if (--head->right->refcount == 0) {
+	unsigned i;
+
 	for (i = 0; i < undo->num_undo; i+= 2)
 	    if (head->left == undo->undo[i] || head->left == undo->undo[i+1]) {
 		if (head->left == undo->undo[i+1]) {

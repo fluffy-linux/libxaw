@@ -912,7 +912,7 @@ static void
 _DrawInternalBorders(PanedWidget pw, GC gc)
 {
     Widget *childP;
-    int on_loc, off_loc;
+    int off_loc;
     unsigned int on_size, off_size;
 
     /*
@@ -927,7 +927,7 @@ _DrawInternalBorders(PanedWidget pw, GC gc)
     on_size = (unsigned int)pw->paned.internal_bw;
 
     ForAllPanes(pw, childP) {
-	on_loc = IsVert(pw) ? XtY(*childP) : XtX(*childP);
+	int on_loc = IsVert(pw) ? XtY(*childP) : XtX(*childP);
 	on_loc -= (int)on_size;
 
 	_DrawRect(pw, gc, on_loc, off_loc, on_size, off_size);
