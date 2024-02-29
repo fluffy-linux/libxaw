@@ -80,10 +80,16 @@ wchar_t _Xaw_atowc
  );
 
 #ifndef HAS_ISW_FUNCS
-#include <ctype.h>
-#ifndef iswspace
-#define iswspace(c) (isascii(c) && isspace(toascii(c)))
-#endif
+#  include <ctype.h>
+#  ifndef isascii
+#    define isascii(c)  ((unsigned char)(c) < 127)
+#  endif
+#  ifndef toascii
+#    define toascii(c)  ((c) & 0x7f)
+#  endif
+#  ifndef iswspace
+#    define iswspace(c) (isascii(c) && isspace(toascii(c)))
+#  endif
 #endif
 
 #if !defined(iswalnum) && !defined(HAVE_ISWALNUM)
