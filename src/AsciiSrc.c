@@ -418,7 +418,7 @@ ReadText(Widget w, XawTextPosition pos, XawTextBlock *text, int length)
     text->firstPos = (int)pos;
     text->ptr = piece->text + (pos - start);
     count = piece->used - (pos - start);
-    text->length = (Max(0, (length > count) ? count : length));
+    text->length = (int)(Max(0, (length > count) ? count : length));
     text->format = XawFmt8Bit;
 
     return (pos + text->length);
@@ -468,7 +468,7 @@ ReplaceText(Widget w, XawTextPosition startPos, XawTextPosition endPos,
     if (start_piece->used) {
 	int i;
 
-	for (i = 0; i < src->text_src.num_text; i++) {
+	for (i = 0; i < (int)src->text_src.num_text; i++) {
 	    int line;
 	    TextWidget ctx = (TextWidget)src->text_src.text[i];
 
@@ -1331,7 +1331,7 @@ WritePiecesToFile(AsciiSrcObject src, String name)
 	    Piece *tmp;
 
 	    if (bytes > 0 && (tmp = piece->next) != NULL) {
-		bytes = (XawMin(bytes, tmp->used));
+		bytes = (int)(XawMin(bytes, tmp->used));
 		memcpy(piece->text + piece->used, tmp->text, (size_t)bytes);
 		memmove(tmp->text, tmp->text + bytes, (size_t)(tmp->used - bytes));
 		piece->used += bytes;

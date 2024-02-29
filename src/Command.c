@@ -298,8 +298,8 @@ HighlightRegion(CommandWidget cbw)
     rect.height = XtHeight(cbw);
     XUnionRectWithRegion(&rect, emptyRegion, outerRegion);
     rect.x = rect.y = (short)cbw->command.highlight_thickness;
-    rect.width = (rect.width - cbw->command.highlight_thickness * 2);
-    rect.height = (rect.height - cbw->command.highlight_thickness * 2);
+    rect.width = (unsigned short)(rect.width - cbw->command.highlight_thickness * 2);
+    rect.height = (unsigned short)(rect.height - cbw->command.highlight_thickness * 2);
     XUnionRectWithRegion(&rect, emptyRegion, innerRegion);
     XSubtractRegion(outerRegion, innerRegion, outerRegion);
 

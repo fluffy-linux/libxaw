@@ -335,7 +335,7 @@ ReadText(Widget w, XawTextPosition pos, XawTextBlock *text, int length)
     text->firstPos = (int)pos;
     text->ptr = (char *)(piece->text + (pos - start));
     count = piece->used - (pos - start);
-    text->length = (Max(0, (length > count) ? count : length));
+    text->length = (int)(Max(0, (length > count) ? count : length));
 
     return (pos + text->length);
 }
@@ -1323,7 +1323,7 @@ LoadPieces(MultiSrcObject src, FILE *file, char *string)
     else {
 	if (src->multi_src.length != 0) {
 	    temp_mb_holder =
-		XtMalloc(((size_t)(src->multi_src.length + 1) * sizeof(unsigned char)));
+		XtMalloc((Cardinal)((size_t)(src->multi_src.length + 1) * sizeof(unsigned char)));
 	    fseek(file, 0, SEEK_SET);
 	    src->multi_src.length = (XawTextPosition)fread(temp_mb_holder,
 					  sizeof(unsigned char),

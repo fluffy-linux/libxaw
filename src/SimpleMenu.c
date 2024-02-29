@@ -1199,7 +1199,7 @@ Layout(Widget w, Dimension *width_ret, Dimension *height_ret)
 	++n;
     }
 
-    height = (tmp_h + smw->simple_menu.bottom_margin);
+    height = (Dimension)(tmp_h + smw->simple_menu.bottom_margin);
     width = (Dimension)(width + tmp_w);
 
     if (smw->simple_menu.label && width < XtWidth(smw->simple_menu.label)) {

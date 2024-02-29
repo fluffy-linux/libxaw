@@ -358,7 +358,7 @@ SetTextWidthAndHeight(LabelWidget lw)
 		label = nl + 1;
 		if (*label)
 		    lw->label.label_height +=
-			fs->max_bounds.ascent + fs->max_bounds.descent;
+			(Dimension)(fs->max_bounds.ascent + fs->max_bounds.descent);
 	    }
 	    if (*label) {
 		int width;
@@ -495,9 +495,9 @@ XawLabelInitialize(Widget request _X_UNUSED, Widget cnew,
     set_bitmap_info(lw);		/* need core.height */
 
     if (XtWidth(lw) == 0)		/* need label.lbm_width */
-	XtWidth(lw) = (lw->label.label_width
-		       + (2 * lw->label.internal_width)
-		       + LEFT_OFFSET(lw));
+	XtWidth(lw) = (Dimension)(lw->label.label_width
+				  + (unsigned)(2 * lw->label.internal_width)
+				  + LEFT_OFFSET(lw));
 
     lw->label.label_x = lw->label.label_y = 0;
     (*XtClass(cnew)->core_class.resize)((Widget)lw);
@@ -535,7 +535,7 @@ XawLabelRedisplay(Widget gw, XEvent *event, Region region)
 	if (w->simple.international == True) {
 	    XFontSetExtents *ext = XExtentsOfFontSet(w->label.fontset);
 
-	    ksy = (ksy + XawAbs(ext->max_ink_extent.y));
+	    ksy = (Position) (ksy + XawAbs(ext->max_ink_extent.y));
 
 	    if (len == MULTI_LINE_LABEL) {
 		char *nl;
@@ -544,7 +544,7 @@ XawLabelRedisplay(Widget gw, XEvent *event, Region region)
 		    XmbDrawString(XtDisplay(w), XtWindow(w), w->label.fontset,
 				  gc, w->label.label_x, ksy, label,
 				  (int)(nl - label));
-		    ksy = (ksy + ext->max_ink_extent.height);
+		    ksy = (Position) (ksy + ext->max_ink_extent.height);
 		    label = nl + 1;
 		}
 		len = (int)strlen(label);
@@ -565,8 +565,8 @@ XawLabelRedisplay(Widget gw, XEvent *event, Region region)
 		    else
 			XDrawString(XtDisplay(gw), XtWindow(gw), gc,
 				    w->label.label_x, y, label, (int)(nl - label));
-		    y += (w->label.font->max_bounds.ascent +
-			 w->label.font->max_bounds.descent);
+		    y += (Position) (w->label.font->max_bounds.ascent +
+				     w->label.font->max_bounds.descent);
 		    label = nl + 1;
 		}
 		len = (int)strlen(label);
@@ -601,7 +601,7 @@ _Reposition(LabelWidget lw, unsigned int width, unsigned int height,
 	    Position *dx, Position *dy)
 {
     Position newPos;
-    Position leftedge = (lw->label.internal_width + LEFT_OFFSET(lw));
+    Position leftedge = (Position)(lw->label.internal_width + LEFT_OFFSET(lw));
 
     switch (lw->label.justify) {
 	case XtJustifyLeft:
@@ -703,9 +703,9 @@ XawLabelSetValues(Widget current, Widget request, Widget cnew,
 	set_bitmap_info(newlw);
 
 	if (XtWidth(curlw) == XtWidth(reqlw) && !checks[WIDTH])
-	    XtWidth(newlw) = (newlw->label.label_width
-			      + LEFT_OFFSET(newlw)
-			      + (unsigned)(newlw->label.internal_width << 1));
+	    XtWidth(newlw) = (Dimension)(newlw->label.label_width
+					 + LEFT_OFFSET(newlw)
+					 + (unsigned)(newlw->label.internal_width << 1));
     }
 
     if (curlw->label.foreground		!= newlw->label.foreground
@@ -756,9 +756,9 @@ XawLabelQueryGeometry(Widget w, XtWidgetGeometry *intended,
     LabelWidget lw = (LabelWidget)w;
 
     preferred->request_mode = CWWidth | CWHeight;
-    preferred->width = (lw->label.label_width
-                        + (unsigned)(lw->label.internal_width << 1)
-                        + LEFT_OFFSET(lw));
+    preferred->width = (Dimension)(lw->label.label_width
+                                   + (unsigned)(lw->label.internal_width << 1)
+                                   + LEFT_OFFSET(lw));
     preferred->height = (Dimension)(lw->label.label_height +
 			(lw->label.internal_height << 1));
 

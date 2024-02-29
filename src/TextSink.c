@@ -426,10 +426,10 @@ ClearToBackground(Widget w, int x, int y,
     TextWidget xaw = (TextWidget)XtParent(w);
     Position x1, y1, x2, y2;
 
-    x1 = (XawMax(x, xaw->text.r_margin.left));
-    y1 = (XawMax(y, xaw->text.r_margin.top));
-    x2 = (XawMin(x + (int)width, (int)XtWidth(xaw) - xaw->text.r_margin.right));
-    y2 = (XawMin(y + (int)height, (int)XtHeight(xaw) - xaw->text.r_margin.bottom));
+    x1 = (Position) (XawMax(x, xaw->text.r_margin.left));
+    y1 = (Position) (XawMax(y, xaw->text.r_margin.top));
+    x2 = (Position) (XawMin(x + (int)width, (int)XtWidth(xaw) - xaw->text.r_margin.right));
+    y2 = (Position) (XawMin(y + (int)height, (int)XtHeight(xaw) - xaw->text.r_margin.bottom));
 
     x = (int)x1;
     y = (int)y1;

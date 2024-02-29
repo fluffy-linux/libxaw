@@ -1037,7 +1037,7 @@ ConvertSelection(Widget w, Atom *selection, Atom *target, Atom *type,
 		*length = strlen(*value);
 	}
 	else {
-	    *value = XtMalloc(((size_t)(salt->length + 1) * sizeof(unsigned char)));
+	    *value = XtMalloc((Cardinal)((size_t)(salt->length + 1) * sizeof(unsigned char)));
 	    strcpy (*value, salt->contents);
 	    *length = (unsigned long)salt->length;
 	}
@@ -1293,7 +1293,7 @@ _DeleteOrKill(TextWidget ctx, XawTextPosition from, XawTextPosition to,
 	if (!append)
 	    salt->contents = string;
 	else {
-	    salt->contents = XtMalloc((length + size + 1));
+	    salt->contents = XtMalloc((Cardinal)(length + size + 1));
 	    if (from >= old_from) {
 		strncpy(salt->contents, ring, (size_t)size);
 		salt->contents[size] = '\0';
@@ -2608,7 +2608,7 @@ InsertNewLineAndIndent(Widget w, XEvent *event, String *p _X_UNUSED, Cardinal *n
 	char *ptr;
 
 	length = (int)strlen(line_to_ip);
-	text.ptr = XtMalloc(((size_t)(2 + length) * sizeof(char)));
+	text.ptr = XtMalloc((Cardinal)((size_t)(2 + length) * sizeof(char)));
 	ptr = text.ptr;
 	ptr[0] = XawLF;
 	strcpy(++ptr, line_to_ip);
@@ -3302,7 +3302,7 @@ InsertString(Widget w, XEvent *event, String *params, Cardinal *num_params)
 
     StartAction(ctx, event);
     for (i = (int)*num_params; i; i--, params++) {	/* DO FOR EACH PARAMETER */
-	text.ptr = IfHexConvertHexElseReturnParam(*params, &text.length);
+	text.ptr = IfHexConvertHexElseReturnParam((char*) *params, &text.length);
 
 	if (text.length == 0)
 	    continue;

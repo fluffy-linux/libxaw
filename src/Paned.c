@@ -510,7 +510,7 @@ AdjustPanedSize(PanedWidget pw, unsigned int off_size,
 	int size = Max(PaneInfo(*childP)->size, (int)PaneInfo(*childP)->min);
 
 	AssignMin(size, (int)PaneInfo(*childP)->max);
-	newsize = (newsize + (size + pw->paned.internal_bw));
+	newsize = (Dimension)(newsize + (size + pw->paned.internal_bw));
     }
     newsize = (Dimension)(newsize - pw->paned.internal_bw);
 

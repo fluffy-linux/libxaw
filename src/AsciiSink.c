@@ -1000,7 +1000,7 @@ AsciiDoPaint(Widget w)
 	if (paint->x < XtWidth(ctx) && paint->x + paint->width > 0) {
 	    XRectangle rect2 = {
 		.x = (short)(paint->x + paint->width),
-		.width = (XawAbs(paint->width)),    /* more than enough */
+		.width = (unsigned short)(XawAbs(paint->width)),    /* more than enough */
 		.y = (short)(paint->y - font->ascent),
 		.height = (unsigned short)((paint->y - font->ascent) +
 					   font->ascent + font->descent)
@@ -1408,7 +1408,7 @@ FindDistance(Widget w, XawTextPosition fromPos, int fromx,
     while (!done) {
 	if (XawTextSourceAnchorAndEntity(source, pos, &anchor, &entity)) {
 	    length = (Cardinal)(anchor->position + entity->offset + entity->length);
-	    length = (XawMin(toPos, length) - pos);
+	    length = (Cardinal)(XawMin(toPos, length) - pos);
 	    if ((property = XawTextSinkGetProperty((Widget)sink,
 						   entity->property)) != NULL &&
 		(property->mask & XAW_TPROP_FONT))
@@ -1422,13 +1422,13 @@ FindDistance(Widget w, XawTextPosition fromPos, int fromx,
 		    entity = entity->next;
 		if (entity) {
 		    length = (Cardinal)(anchor->position + entity->offset);
-		    length = (XawMin(toPos, length) - pos);
+		    length = (Cardinal)(XawMin(toPos, length) - pos);
 		}
 		else
-		    length = (XawMin(toPos - pos, 4096));
+		    length = (Cardinal)(XawMin(toPos - pos, 4096));
 	    }
 	    else
-		length = (XawMin(toPos - pos, 4096));
+		length = (Cardinal)(XawMin(toPos - pos, 4096));
 	    font = sink->ascii_sink.font;
 	}
 

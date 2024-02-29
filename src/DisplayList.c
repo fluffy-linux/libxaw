@@ -914,7 +914,7 @@ DlLineWidth(Widget w, XtPointer args, XtPointer data,
   XawXlibData *xdata = (XawXlibData *)data;
   unsigned line_width = (unsigned)(unsigned long)args;
 
-  if (xdata->values.line_width != line_width)
+  if ((unsigned)xdata->values.line_width != line_width)
     {
       xdata->mask |= GCLineWidth;
       xdata->values.line_width = (int)line_width;
