@@ -1385,7 +1385,7 @@ _BuildLineTable(TextWidget ctx, XawTextPosition position, int line)
 	if (lt->textWidth != (Cardinal)width) {
 	    if (lt->textWidth > (Cardinal)width)
 		ctx->text.clear_to_eol = True;
-	    lt->textWidth = (unsigned)width;
+	    lt->textWidth = (Dimension)width;
 	}
 	y = (Position)(y + height);
 

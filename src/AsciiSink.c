@@ -1467,14 +1467,14 @@ FindDistance(Widget w, XawTextPosition fromPos, int fromx,
     XawTextBlock blk;
     int i, rWidth;
 
-    pos = XawTextSourceRead(source, fromPos, &blk, toPos - fromPos);
+    pos = XawTextSourceRead(source, fromPos, &blk, (int)(toPos - fromPos));
     rWidth = 0;
     for (i = 0, idx = fromPos; idx < toPos; i++, idx++) {
 	unsigned char c;
 
 	if (i >= blk.length) {
 	    i = 0;
-	    pos = XawTextSourceRead(source, pos, &blk, toPos - pos);
+	    pos = XawTextSourceRead(source, pos, &blk, (int)(toPos - pos));
 	    if (blk.length == 0)
 		break;
 	}

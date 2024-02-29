@@ -780,8 +780,8 @@ XawFormResize(Widget w)
 				    fw->form.old_height, XtHeight(fw),
 				    form->form.bottom) -
 				    (y + (XtBorderWidth(*childP) << 1));
-	    form->form.virtual_width = width;
-	    form->form.virtual_height = height;
+	    form->form.virtual_width = (short)width;
+	    form->form.virtual_height = (short)height;
 #endif
 
 	    width = width < 1 ? 1 : width;

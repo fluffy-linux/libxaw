@@ -396,7 +396,7 @@ ReadText(Widget w, XawTextPosition pos, XawTextBlock *text, int length)
 	text->format = XawFmt8Bit;
 	if (length == 0) {
 	    text->firstPos = (int)(end = (offset + entity->length));
-	    text->ptr = "";
+	    text->ptr = (char*)"";
 	}
 	else {
 	    text->firstPos = (int)pos;
@@ -1454,7 +1454,7 @@ InitStringOrFile(AsciiSrcObject src, Bool newString)
 	case XawtextAppend:
 	case XawtextEdit:
 	    if (src->ascii_src.string == NULL) {
-		src->ascii_src.string = "*ascii-src*";
+		src->ascii_src.string = (char*)"*ascii-src*";
 		src->ascii_src.is_tempfile = True;
 	    }
 	    else {
