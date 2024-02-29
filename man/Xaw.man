@@ -26,24 +26,14 @@
 .\"
 .\" Author: Paulo César Pereira de Andrade
 .\"
-.de EX
-.sp
-.nf
-.ft CW
-..
-.de EE
-.ft R
-.fi
-.sp
-..
-.de TQ
-.\".br
-.ns
-.TP \\$1
-..
 .TH Xaw __libmansuffix__ __vendorversion__
+.de TQ
+.ns
+.TP
+..
 .SH NAME
- Xaw \- X Athena Widgets
+Xaw \-
+X Athena Widgets
 .SH DESCRIPTION
 .B Xaw
 is a widget set based on the X Toolkit Intrinsics (Xt) Library.
