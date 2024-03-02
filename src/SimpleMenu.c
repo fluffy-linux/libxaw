@@ -1073,7 +1073,9 @@ CreateLabel(Widget w)
 	    *next_child = *child;
 	next_child = child;
     }
-    *child = (Widget)smw->simple_menu.label;
+
+    if (child != NULL)
+	*child = (Widget)smw->simple_menu.label;
 }
 
 /*
