@@ -456,8 +456,10 @@ ReplaceText(Widget w, XawTextPosition startPos, XawTextPosition endPos,
     if (src->text_src.edit_mode == XawtextRead)
 	return (XawEditError);
 
-    start_piece = FindPiece(src, startPos, &start_first);
-    end_piece = FindPiece(src, endPos, &end_first);
+    if ((start_piece = FindPiece(src, startPos, &start_first)) == NULL)
+	return XawEditError;
+    if ((end_piece = FindPiece(src, endPos, &end_first)) == NULL)
+	return XawEditError;
 
 #ifndef OLDXAW
     /*
@@ -521,7 +523,8 @@ ReplaceText(Widget w, XawTextPosition startPos, XawTextPosition endPos,
      * Remove Old Stuff
      */
     if (start_piece != end_piece) {
-	temp_piece = start_piece->next;
+	if ((temp_piece = start_piece->next) == NULL)
+	    return XawEditError;
 
 	/*
 	 * If empty and not the only piece then remove it.
