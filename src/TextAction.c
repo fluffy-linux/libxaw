@@ -1198,7 +1198,7 @@ _LoseSelection(Widget w, Atom *selection, char **contents _X_UNUSED, int *length
 			tail = kill_ring;
 			kill_ring = kill_ring->next;
 		    }
-		    if (kill_ring->refcount == 0) {
+		    if (tail != NULL && kill_ring->refcount == 0) {
 			--num_kill_rings;
 			tail->next = NULL;
 			XtFree(kill_ring->contents);
