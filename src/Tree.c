@@ -903,7 +903,7 @@ arrange_subtree(TreeWidget tree, Widget w, int depth, int x, int y)
     /*
      * now layout parent between first and last children
      */
-    if (relayout) {
+    if (relayout && (child != NULL)) {
 	Position adjusted;
 	TreeConstraints firstcc = TREE_CONSTRAINT (tc->tree.children[0]);
 	TreeConstraints lastcc = TREE_CONSTRAINT (child);
