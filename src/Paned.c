@@ -1125,10 +1125,16 @@ MoveGripAdjustment(PanedWidget pw, Widget grip, Direction dir, int loc)
     if (dir == ThisBorderOnly) {
 	int old_add_size = add_size, old_sub_size;
 
+	if (pw->paned.whichadd == NULL)
+	    return;
+
 	AssignMax(add_size, (int)PaneInfo(pw->paned.whichadd)->min);
 	AssignMin(add_size, (int)PaneInfo(pw->paned.whichadd)->max);
 	if (add_size != old_add_size)
 	    sub_size += old_add_size - add_size;
+
+	if (pw->paned.whichsub == NULL)
+	    return;
 
 	old_sub_size = sub_size;
 	AssignMax(sub_size, (int)PaneInfo(pw->paned.whichsub)->min);
