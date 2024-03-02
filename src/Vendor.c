@@ -330,11 +330,11 @@ XawVendorShellClassPartInit(WidgetClass cclass)
     CompositeClassExtension ext;
     VendorShellWidgetClass vsclass = (VendorShellWidgetClass)cclass;
 
-    if ((ext = (CompositeClassExtension)
-	    XtGetClassExtension (cclass,
-				 XtOffsetOf(CompositeClassRec,
-					    composite_class.extension),
-				 NULLQUARK, 1L, (Cardinal) 0)) == NULL) {
+    if (((CompositeClassExtension)
+	  XtGetClassExtension (cclass,
+			       XtOffsetOf(CompositeClassRec,
+					  composite_class.extension),
+			       NULLQUARK, 1L, (Cardinal) 0)) == NULL) {
 	ext = (CompositeClassExtension) XtNew (CompositeClassExtensionRec);
 	if (ext != NULL) {
 	    ext->next_extension = vsclass->composite_class.extension;

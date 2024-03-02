@@ -454,7 +454,7 @@ AsciiPreparePaint(Widget w, int y, int line,
     /* XXX the x coordinate can be a parameter, but since it is required
 	   to calculate the ascent/descent, do it here to avoid an extra
 	   search in the entities */
-    pos = tmp = left = ctx->text.lt.info[line].position;
+    pos = left = ctx->text.lt.info[line].position;
     right = ctx->text.lt.info[line + 1].position;
     right = XawMin(right, ctx->text.lastPos + 1);
     while (pos < right) {
@@ -1388,7 +1388,7 @@ FindDistance(Widget w, XawTextPosition fromPos, int fromx,
 #ifndef OLDXAW
     AsciiSinkObject sink = (AsciiSinkObject)w;
     TextWidget ctx = (TextWidget)XtParent(w);
-    XFontStruct *font = sink->ascii_sink.font;
+    XFontStruct *font;
     Widget source = ctx->text.source;
     XawTextPosition idx, pos;
     unsigned char c;
@@ -1402,7 +1402,6 @@ FindDistance(Widget w, XawTextPosition fromPos, int fromx,
 
     pos = idx = fromPos;
     rWidth = 0;
-    c = 0;
 
     while (!done) {
 	if (XawTextSourceAnchorAndEntity(source, pos, &anchor, &entity)) {
@@ -1500,7 +1499,7 @@ FindPosition(Widget w, XawTextPosition fromPos, int fromx, int width,
     AsciiSinkObject sink = (AsciiSinkObject)w;
     TextWidget ctx = (TextWidget)XtParent(w);
     Widget source = ctx->text.source;
-    XFontStruct *font = sink->ascii_sink.font;
+    XFontStruct *font;
     XawTextPosition idx, pos, whiteSpacePosition = 0;
     int i, lastWidth, whiteSpaceWidth, rWidth, ascent = 0, descent = 0;
     Boolean whiteSpaceSeen;

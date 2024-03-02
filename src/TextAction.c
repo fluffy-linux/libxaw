@@ -1607,8 +1607,7 @@ StripSpaces(TextWidget ctx, XawTextPosition left, XawTextPosition right,
     text.ptr = (char*)" ";
     text.length = 1;
 
-    position = XawTextSourceRead(ctx->text.source, position,
-				 &block, (int)(right - left));
+    XawTextSourceRead(ctx->text.source, position, &block, (int)(right - left));
     done = False;
     space = False;
     /* convert tabs and returns to spaces */
@@ -1644,8 +1643,7 @@ StripSpaces(TextWidget ctx, XawTextPosition left, XawTextPosition right,
     text.ptr = (char*)"";
     text.length = 0;
     position = tmp = left;
-    position = XawTextSourceRead(ctx->text.source, position,
-				 &block, (int)(right - left));
+    XawTextSourceRead(ctx->text.source, position, &block, (int)(right - left));
     ipos = ctx->text.insertPos;
     done = False;
     while (!done) {
@@ -1725,8 +1723,7 @@ Tabify(TextWidget ctx, XawTextPosition left, XawTextPosition right,
     text.format = XawFmt8Bit;
     text.length = 1;
 
-    position = XawTextSourceRead(ctx->text.source, position,
-				 &block, (int)(right - left));
+    XawTextSourceRead(ctx->text.source, position, &block, (int)(right - left));
     ipos = ctx->text.insertPos;
     done = zero = False;
     if (tab_count)
@@ -1869,8 +1866,7 @@ Untabify(TextWidget ctx, XawTextPosition left, XawTextPosition right,
     text.format = XawFmt8Bit;
     text.ptr = tabs;
 
-    position = XawTextSourceRead(ctx->text.source, position,
-				 &block, (int)(right - left));
+    XawTextSourceRead(ctx->text.source, position, &block, (int)(right - left));
     ipos = ctx->text.insertPos;
     done = False;
     zero = False;
@@ -2239,7 +2235,6 @@ DoFormatText(TextWidget ctx, XawTextPosition left, Bool force, int level,
 		}
 		XawStackFree(text.ptr, buf);
 		position += count;
-		right += count;
 		if (num_pos) {
 		    for (cpos = 0; cpos < num_pos; cpos++)
 			if (pos[cpos] > left)
@@ -2301,7 +2296,6 @@ DoFormatText(TextWidget ctx, XawTextPosition left, Bool force, int level,
 			inc += ii;
 		    }
 		    position += count;
-		    right += count;
 		    XawStackFree(text.ptr, buf);
 		}
 		break;
@@ -3423,7 +3417,6 @@ Numeric(Widget w, XEvent *event, String *params, Cardinal *num_params)
 	    return;
 	}
 	else if (mult == 32767) {
-	    mult = ctx->text.mult = (short)(- (params[0][0] - '0'));
 	    return;
 	}
 	else {
@@ -3548,13 +3541,13 @@ StripOutOldCRs(TextWidget ctx, XawTextPosition from, XawTextPosition to,
     }
 
     /* Strip out CR's. */
-    eop_begin = eop_end = startPos = endPos = from;
+    eop_begin = eop_end = startPos = from;
 
     /* CONSTCOND */
     while (TRUE) {
 	XawTextPosition temp;
 
-	endPos=SrcScan(src, startPos, XawstEOL, XawsdRight, 1, False);
+	endPos = SrcScan(src, startPos, XawstEOL, XawsdRight, 1, False);
 
 	temp = SrcScan(src, endPos, XawstWhiteSpace, XawsdLeft, 1, False);
 	temp = SrcScan(src, temp,   XawstWhiteSpace, XawsdRight,1, False);
@@ -3749,14 +3742,12 @@ FormRegion(TextWidget ctx, XawTextPosition from, XawTextPosition to,
 	    ctx->text.justify == XawjustifyFull) {
 	    Untabify(ctx, from, to, pos, num_pos, NULL);
 	    to += ctx->text.lastPos - len;
-	    len = ctx->text.insertPos;
 	    (void)BlankLine((Widget)ctx, from, &inc);
 	    if (from + inc >= to)
 		return (XawEditDone);
 	}
 	if (!StripSpaces(ctx, from + inc, to, pos, num_pos, NULL))
 	    return (XawReplaceError);
-	to += ctx->text.lastPos - len;
 
 	FormatText(ctx, from, ctx->text.justify != XawjustifyFull, pos, num_pos);
     }

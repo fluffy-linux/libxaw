@@ -527,7 +527,7 @@ FindTipInfo(Widget w)
     Screen *screen = XtScreenOfObject(w);
 
     if (tip == NULL)
-	return (first_tip = tip = CreateTipInfo(w));
+	return (first_tip = CreateTipInfo(w));
 
     for (ptip = tip; tip; ptip = tip, tip = tip->next)
 	if (tip->screen == screen)

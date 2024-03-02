@@ -511,7 +511,7 @@ OpenIM(XawVendorShellExtPart *ve)
 	if (pbuf != buf) XtFree (pbuf);
     }
     if (xim == NULL) {
-	if ((p = XSetLocaleModifiers("")) != NULL) {
+	if (XSetLocaleModifiers("") != NULL) {
 	    xim = XOpenIM(XtDisplay(ve->parent), NULL, NULL, NULL);
 	}
     }
@@ -528,7 +528,7 @@ OpenIM(XawVendorShellExtPart *ve)
 	return;
     }
     found = False;
-    for(ns = s = ve->im.preedit_type; s && !found;) {
+    for (s = ve->im.preedit_type; s && !found;) {
 	while (*s && isspace((unsigned char)*s)) s++;
 	if (!*s) break;
 	if ((ns = end = strchr(s, ',')) == NULL)
@@ -986,9 +986,9 @@ SetICValues(Widget w, XawVendorShellExtPart *ve, Bool focus)
 	    ADD_ST(p->font_set);
 	    if (p->font_set) {
 		height = maxAscentOfFontSet(p->font_set)
-		    + maxDescentOfFontSet(p->font_set);
+		       + maxDescentOfFontSet(p->font_set);
 	    }
-	    height = (int)SetVendorShellHeight(ve, (unsigned)height);
+	    SetVendorShellHeight(ve, (unsigned)height);
 	}
 	if (p->flg & CIFg) {
 	    ADD_PE(XNForeground);

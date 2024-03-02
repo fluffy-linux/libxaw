@@ -2120,7 +2120,7 @@ Bool XawDeclareDisplayListProc(XawDLClass *lc, String name,
   if (!lc || !proc || !name || name[0] == '\0')
     return (False);
 
-  if ((info = _XawFindDLInfo(lc, name)) != NULL)
+  if (_XawFindDLInfo(lc, name) != NULL)
     /* Since the data structures to the displayList classes are(should be)
      * opaque, it is not a good idea to allow overriding a displayList
      * procedure; it's better to choose another name or class name!

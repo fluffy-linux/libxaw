@@ -1108,8 +1108,6 @@ Layout(Widget w, Dimension *width_ret, Dimension *height_ret)
     short vadd, hadd, x_ins, y_ins;
     Dimension *widths;
 
-    height = 0;
-
     if (XtIsSubclass(w, simpleMenuWidgetClass)) {
 	smw = (SimpleMenuWidget)w;
 	current_entry = NULL;
@@ -1559,7 +1557,6 @@ GetEventEntry(Widget w, XEvent *event)
      */
     if (x_root == WidthOfScreen(XtScreen(w)) - 1 &&
 	XtX(w) + XtWidth(w) + (XtBorderWidth(w)) > x_root) {
-	warp = -8;
 	if (smw->simple_menu.entry_set) {
 	    entry = DoGetEventEntry(w,
 				    XtX(smw->simple_menu.entry_set)
