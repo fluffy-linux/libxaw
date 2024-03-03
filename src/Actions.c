@@ -156,7 +156,8 @@ XawParseBoolean(Widget w, String param, XEvent *event, Bool *succeed)
   else
     {
       char *tmp = (char *)param;
-      int value = (int) strtod(param, &tmp);
+      double dd = strtod(param, &tmp);
+      int value = (int) dd;
 
       if (*tmp == '\0')
         return (value);

@@ -1506,7 +1506,8 @@ _XawTextSetScrollBars(TextWidget ctx)
     }
 
     if (ctx->text.scroll_horiz == XawtextScrollAlways) {
-	float denom = (float)GetWidestLine(ctx);
+	unsigned value = GetWidestLine(ctx);
+	float denom = (float)value;
 	float widest;
 
 	if (denom <= 0)
@@ -1765,10 +1766,11 @@ HJump(Widget w, XtPointer closure, XtPointer callData)
 {
     TextWidget ctx = (TextWidget)closure;
     float percent = *(float *)callData;
+    unsigned value = GetWidestLine(ctx);
     long pixels;
 
     pixels = ctx->text.left_margin -
-	     (ctx->text.r_margin.left - (int)(percent * (float)GetWidestLine(ctx)));
+	     (ctx->text.r_margin.left - (int)(percent * (float)value));
 
     HScroll(w, (XtPointer)ctx, (XtPointer)pixels);
 }

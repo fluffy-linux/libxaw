@@ -1746,7 +1746,10 @@ _Xaw_Xlib_ArgsInitProc(String proc_name, String *params, Cardinal *num_params,
       break;
     case LWIDTH:
       if (*num_params == 1)
-	retval = (void *)read_int((char *)params[0], NULL);
+	{
+	  long x = read_int((char *)params[0], NULL);
+	  retval = (void *)x;
+	}
       break;
     case ARCMODE:
       if (*num_params == 1)
@@ -1891,7 +1894,10 @@ _Xaw_Xlib_ArgsInitProc(String proc_name, String *params, Cardinal *num_params,
       break;
     case PLANEMASK:
       if (*num_params == 1)
-	retval = (void *)read_int((char *)params[0], NULL);
+	{
+	  long x = read_int((char *)params[0], NULL);
+	  retval = (void *)x;
+	}
       break;
     case DSTRING:
     case PSTRING:
@@ -1909,7 +1915,10 @@ _Xaw_Xlib_ArgsInitProc(String proc_name, String *params, Cardinal *num_params,
       break;
     case FONT:
       if (*num_params == 1)
-	retval = (void *)XLoadFont(DisplayOfScreen(screen), params[0]);
+	{
+	  Font x = XLoadFont(DisplayOfScreen(screen), params[0]);
+	  retval = (void *)x;
+	}
       break;
     case DASHES:
       if (*num_params && *num_params < 127)
@@ -1937,7 +1946,10 @@ _Xaw_Xlib_ArgsInitProc(String proc_name, String *params, Cardinal *num_params,
       if (*num_params == 1)
 	{
 	  if (isdigit((unsigned char)params[0][0]) || params[0][0] == '+' || params[0][0] == '-')
-	    retval = (void *)read_int((char *)params[0], NULL);
+	    {
+	      long x = read_int((char *)params[0], NULL);
+	      retval = (void *)x;
+	    }
 	  else if (XmuCompareISOLatin1(params[0], "true") == 0 ||
 	    XmuCompareISOLatin1(params[0], "on") == 0)
 	    retval = (void *)True;

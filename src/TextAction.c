@@ -1403,7 +1403,8 @@ DeleteChar(Widget w, XEvent *event, XawTextScanDirection dir)
     short mul = MULT(ctx);
 
     if (mul < 0) {
-	ctx->text.mult = mul = (short)(-mul);
+	mul = -mul;
+	ctx->text.mult = mul;
 	dir = dir == XawsdLeft ? XawsdRight : XawsdLeft;
     }
     DeleteOrKill(ctx, event, dir, XawstPositions, True, False);
