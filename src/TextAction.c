@@ -1295,14 +1295,22 @@ _DeleteOrKill(TextWidget ctx, XawTextPosition from, XawTextPosition to,
 	else {
 	    salt->contents = XtMalloc((Cardinal)(length + size + 1));
 	    if (from >= old_from) {
-		strncpy(salt->contents, ring, (size_t)size);
-		salt->contents[size] = '\0';
+		if (ring != NULL) {
+		    strncpy(salt->contents, ring, (size_t)size);
+		    salt->contents[size] = '\0';
+		} else {
+		    salt->contents[size = 0] = '\0';
+		}
 		strncat(salt->contents, string, (size_t)length);
 	    }
 	    else {
 		strncpy(salt->contents, string, (size_t)length);
 		salt->contents[length] = '\0';
-		strncat(salt->contents, ring, (size_t)size);
+		if (ring != NULL) {
+		    strncat(salt->contents, ring, (size_t)size);
+		} else {
+		    size = 0;
+		}
 	    }
 	    salt->contents[length + size] = '\0';
 	    XtFree(ring);

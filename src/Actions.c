@@ -918,7 +918,7 @@ XawDeclareActionVar(XawActionVarList *list, String name, String value)
     {
       String val = escape ? escape : value;
 
-      if (strcmp(XrmQuarkToString(variable->qvalue), val) == 0)
+      if (val != NULL && strcmp(XrmQuarkToString(variable->qvalue), val) == 0)
 	{
 	  if (escape)
 	    XtFree(escape);
