@@ -413,6 +413,7 @@ XawSetValuesAction(Widget w, XEvent *event,
 #ifdef LONG64
   long  c_8;
 #endif
+  unsigned use_size;
 
   if (!(*num_params & 1))
     {
@@ -444,13 +445,14 @@ XawSetValuesAction(Widget w, XEvent *event,
       from.size = (Cardinal) strlen(value) + 1;
       from.addr = (char *)value;
       to.size = resource->size;
-      switch (to.size)
+      use_size = resource->size;
+      switch (use_size)
 	{
-	case 1: to.addr = (XPointer)&c_1; break;
-	case 2: to.addr = (XPointer)&c_2; break;
-	case 4: to.addr = (XPointer)&c_4; break;
+	case 1: to.addr = (XPointer)&c_1; c_1 = 0; break;
+	case 2: to.addr = (XPointer)&c_2; c_2 = 0; break;
+	case 4: to.addr = (XPointer)&c_4; c_4 = 0; break;
 #ifdef LONG64
-	case 8: to.addr = (XPointer)&c_8; break;
+	case 8: to.addr = (XPointer)&c_8; c_8 = 0; break;
 #endif
 	default:
 	  {
@@ -470,10 +472,11 @@ XawSetValuesAction(Widget w, XEvent *event,
 	c_4 = (int)from.addr;
 #endif
       else if (!XtConvertAndStore(w, XtRString, &from,
-				  XrmQuarkToString(resource->qtype), &to))
+				  XrmQuarkToString(resource->qtype), &to)
+	       || to.size != use_size)
 	continue;
 
-      switch (to.size)
+      switch (use_size)
 	{
 	case 1:
 	  XtSetArg(arglist[num_args], XrmQuarkToString(resource->qname), c_1);
