@@ -734,7 +734,7 @@ DlXPoints(Widget w, XtPointer args, XtPointer data, int id)
 	      points[i].y = (short)(points[i].y + ypad);
 	    }
 	}
-      else
+      else if (num_points != 0)
 	{
 	  points[0].x = (short)(points[0].x + xpad);
 	  points[0].y = (short)(points[0].y + ypad);
