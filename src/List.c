@@ -1193,7 +1193,7 @@ XawListDestroy(Widget w)
  *	If nitems is <= 0 then the list needs to be NULL terminated
  */
 void
-XawListChange(Widget w, _Xconst char **list, int nitems, int longest,
+XawListChange(Widget w, String *list, int nitems, int longest,
 #if NeedWidePrototypes
 	int resize_it
 #else
