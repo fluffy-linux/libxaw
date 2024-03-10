@@ -474,9 +474,7 @@ static XtResource resources[] = {
 	{ toVal->size = sizeof(type); toVal->addr = (XPointer)address; }
 
 static XrmQuark QWrapNever, QWrapLine, QWrapWord;
-#ifndef notdef
 static XrmQuark QScrollNever, QScrollWhenNeeded, QScrollAlways;
-#endif
 static XrmQuark QJustifyLeft, QJustifyRight, QJustifyCenter, QJustifyFull;
 
 /*ARGSUSED*/

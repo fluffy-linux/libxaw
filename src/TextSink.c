@@ -942,15 +942,6 @@ XawTextSinkPreparePaint(Widget w, int y, int line, XawTextPosition from,
 	(w, y, line, from, to, highlight);
 }
 
-#if 0
-/*ARGSUSED*/
-static void
-PreparePaint(Widget w, int y, int line, XawTextPosition from, XawTextPosition to,
-	     Bool highlight)
-{
-}
-#endif
-
 void
 XawTextSinkDoPaint(Widget w)
 {
@@ -958,14 +949,6 @@ XawTextSinkDoPaint(Widget w)
 
     (*cclass->text_sink_class.extension->DoPaint)(w);
 }
-
-#if 0
-/*ARGSUSED*/
-static void
-DoPaint(Widget w)
-{
-}
-#endif
 
 Bool
 XawTextSinkEndPaint(Widget w)

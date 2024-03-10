@@ -444,10 +444,6 @@ XawViewportChangeManaged(Widget widget)
 	    ((FormWidget)w, XtWidth(w), XtHeight(w), True /* True? */);
 	}
     }
-
-#ifdef notdef
-    (*Superclass->composite_class.change_managed)(widget);
-#endif
 }
 
 static void

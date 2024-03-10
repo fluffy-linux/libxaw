@@ -327,20 +327,6 @@ static Widget SetErrCnxt(Widget w, XIM xim)
     return(contextErrData->widget);
 }
 
-#if 0
-static Widget
-GetErrCnxt(XIM error_im)
-{
-    contextErrDataRec *contextErrData;
-
-    if (XFindContext(XDisplayOfIM(error_im), (Window)error_im, errContext,
-		      (XPointer*)&contextErrData)) {
-	return(NULL);
-    }
-    return(contextErrData->widget);
-}
-#endif
-
 static void
 CloseIM(XawVendorShellExtPart *ve)
 {
@@ -439,25 +425,9 @@ VendorShellDestroyed(Widget w, XtPointer cl_data _X_UNUSED, XtPointer ca_data _X
     return;
 }
 
-#if 0
-static int
-IOErrorHandler(XIM error_im)
-{
-    VendorShellWidget vw;
-    XawVendorShellExtPart * ve;
-
-    if ((vw = (VendorShellWidget)GetErrCnxt(error_im)) == NULL
-	|| (ve = GetExtPart(vw)) == NULL) return(0);
-
-    DestroyAllIM(ve);
-    return(0);
-}
-#endif
-
 /*
  * Attempt to open an input method
  */
-
 static void
 OpenIM(XawVendorShellExtPart *ve)
 {

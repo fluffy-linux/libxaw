@@ -514,10 +514,6 @@ XawLabelRedisplay(Widget gw, XEvent *event, Region region)
 	(*Superclass->core_class.expose)(gw, event, region);
 
     gc = XtIsSensitive(gw) ? w->label.normal_GC : w->label.gray_GC;
-#ifdef notdef
-    if (region != NULL)
-	XSetRegion(XtDisplay(gw), gc, region);
-#endif /*notdef*/
 
     if (w->label.pixmap == None) {
 	int len = w->label.label_len;
@@ -589,11 +585,6 @@ XawLabelRedisplay(Widget gw, XEvent *event, Region region)
 	XCopyArea(XtDisplay(gw), w->label.pixmap, XtWindow(gw), gc,
 		  0, 0, w->label.label_width, w->label.label_height,
 		  w->label.label_x, w->label.label_y);
-
-#ifdef notdef
-    if (region != NULL)
-	XSetClipMask(XtDisplay(gw), gc, (Pixmap)None);
-#endif /* notdef */
 }
 
 static void
