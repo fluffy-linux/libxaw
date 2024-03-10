@@ -3,7 +3,7 @@
 #include <Xaw/Box.h>
 #include <Xaw/Simple.h>
 #include <Xaw/Command.h>
-#include <Xmu/Drawing.h>
+#include <X11/Xmu/Drawing.h>
 
 /*
 	this is the  draw function. it uses two pencils (GC) with
