@@ -1033,7 +1033,8 @@ To change the minimum and maximum height settings for a pane, use
 <funcprototype>
   <funcdef>void<function> XawPanedSetMinMax</function></funcdef>
   <paramdef>Widget<parameter> w</parameter></paramdef>
-  <paramdef>intmin,<parameter> max</parameter></paramdef>
+  <paramdef>int <parameter>min</parameter></paramdef>
+  <paramdef>int <parameter>max</parameter></paramdef>
 </funcprototype>
 </funcsynopsis>
 <!-- .FN -->
@@ -1086,7 +1087,8 @@ To retrieve the minimum and maximum height settings for a pane, use
 <funcprototype>
   <funcdef>void<function> XawPanedGetMinMax</function></funcdef>
   <paramdef>Widget<parameter> w</parameter></paramdef>
-  <paramdef>int*min_return,<parameter> *max_return</parameter></paramdef>
+  <paramdef>int <parameter>*min_return</parameter></paramdef>
+  <paramdef>int <parameter>*max_return</parameter></paramdef>
 </funcprototype>
 </funcsynopsis>
 <!-- .FN -->

@@ -611,7 +611,8 @@ the Toggle to a radio group, or remove the Toggle from a radio group, use
 <funcsynopsis id='XawToggleChangeRadioGroup'>
 <funcprototype>
   <funcdef>void<function> XawToggleChangeRadioGroup</function></funcdef>
-  <paramdef>Widgetw,<parameter> radio_group</parameter></paramdef>
+  <paramdef>Widget <parameter>wp</parameter></paramdef>
+  <paramdef>Widget <parameter> radio_group</parameter></paramdef>
 </funcprototype>
 </funcsynopsis>
 

@@ -470,7 +470,9 @@ conversion.
 <funcprototype>
   <funcdef>Boolean<function> ConvertSelections</function></funcdef>
   <paramdef>Widget<parameter> w</parameter></paramdef>
-  <paramdef>Atom*selection,*target,<parameter> *type</parameter></paramdef>
+  <paramdef>Atom <parameter>*selection</parameter></paramdef>
+  <paramdef>Atom <parameter>*target</parameter></paramdef>
+  <paramdef>Atom <parameter>*type</parameter></paramdef>
   <paramdef>caddr_t<parameter> *value_return</parameter></paramdef>
   <paramdef>unsignedlong<parameter> *length_return</parameter></paramdef>
   <paramdef>int<parameter> *format_return</parameter></paramdef>
@@ -575,7 +577,8 @@ should define a <xref linkend='SetSelection' xrefstyle='select: title'/> procedu
 <funcprototype>
   <funcdef>void<function> SetSelection</function></funcdef>
   <paramdef>Widget<parameter> w</parameter></paramdef>
-  <paramdef>XawTextPositionstart,<parameter> end</parameter></paramdef>
+  <paramdef>XawTextPosition <parameter>start</parameter></paramdef>
+  <paramdef>XawTextPosition <parameter>end</parameter></paramdef>
   <paramdef>Atom<parameter> selection</parameter></paramdef>
 </funcprototype>
 </funcsynopsis>

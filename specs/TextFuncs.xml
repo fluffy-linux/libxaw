@@ -113,7 +113,8 @@ To select a piece of text, use
 <funcprototype>
   <funcdef>void<function> XawTextSetSelection</function></funcdef>
   <paramdef>Widget<parameter> w</parameter></paramdef>
-  <paramdef>XawTextPositionleft,<parameter> right</parameter></paramdef>
+  <paramdef>XawTextPosition <parameter>left</parameter></paramdef>
+  <paramdef>XawTextPosition <parameter>right</parameter></paramdef>
 </funcprototype>
 </funcsynopsis>
 <!-- .FN -->
@@ -201,7 +202,8 @@ text widget use <xref linkend='XawTextGetSelectionPos' xrefstyle='select: title'
 <funcprototype>
   <funcdef>void<function> XawTextGetSelectionPos</function></funcdef>
   <paramdef>Widget<parameter> w</parameter></paramdef>
-  <paramdef>XawTextPosition*begin_return,<parameter> *end_return</parameter></paramdef>
+  <paramdef>XawTextPosition <parameter>*begin_return</parameter></paramdef>
+  <paramdef>XawTextPosition <parameter>*end_return</parameter></paramdef>
 </funcprototype>
 </funcsynopsis>
 <!-- .FN -->
@@ -255,7 +257,8 @@ To modify the text in an editable Text widget use <xref linkend='XawTextReplace'
 <funcprototype>
   <funcdef>int<function> XawTextReplace</function></funcdef>
   <paramdef>Widget<parameter> w</parameter></paramdef>
-  <paramdef>XawTextPositionstart,<parameter> end</parameter></paramdef>
+  <paramdef>XawTextPosition <parameter>start</parameter>></paramdef>
+  <paramdef>XawTextPosition <parameter>end</parameter></paramdef>
   <paramdef>XawTextBlock<parameter> *text</parameter></paramdef>
 </funcprototype>
 </funcsynopsis>
@@ -337,7 +340,7 @@ The text replacement was successful.
     <listitem>
       <para>
 <indexterm><primary>XawPositionError</primary></indexterm>
-The edit mode is <function>XawtextAppend</function> and <function>start</function> is not the position of
+The edit mode is <function>XawtextAppend</function> and <emphasis remap='I'>start</emphasis> is not the position of
 the last character of the source.
       </para>
     </listitem>
@@ -359,7 +362,7 @@ than the length of the Source.
 </para>
 <para>
 <!-- .LP -->
-The <xref linkend='XawTextReplace' xrefstyle='select: title'/> arguments <function>start</function> and
+The <xref linkend='XawTextReplace' xrefstyle='select: title'/> arguments <emphasis remap='I'>start</emphasis> and
 <emphasis remap='I'>end</emphasis> represent the text source character positions for the
 existing text that is to be replaced by the text in the text block.
 The characters from <emphasis remap='I'>start</emphasis> up to
@@ -441,7 +444,8 @@ To redisplay a range of characters, use <xref linkend='XawTextInvalidate' xrefst
 <funcprototype>
   <funcdef>void<function> XawTextInvalidate</function></funcdef>
   <paramdef>Widget<parameter> w</parameter></paramdef>
-  <paramdef>XawTextPositionfrom,<parameter> to</parameter></paramdef>
+  <paramdef>XawTextPosition <parameter>from</parameter>></paramdef>
+  <paramdef>XawTextPosition <parameter>to</parameter></paramdef>
 </funcprototype>
 </funcsynopsis>
 <!-- .FN -->

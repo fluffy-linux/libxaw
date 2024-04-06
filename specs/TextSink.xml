@@ -196,8 +196,10 @@ use the function <xref linkend='DisplayText' xrefstyle='select: title'/>:
 <funcprototype>
   <funcdef>void<function> DisplayText</function></funcdef>
   <paramdef>Widget<parameter> w</parameter></paramdef>
-  <paramdef>Positionx,<parameter> y</parameter></paramdef>
-  <paramdef>XawTextPositionpos1,<parameter> pos2</parameter></paramdef>
+  <paramdef>Position <parameter>x</parameter></paramdef>
+  <paramdef>Position <parameter>y</parameter></paramdef>
+  <paramdef>XawTextPosition <parameter>pos1</parameter></paramdef>
+  <paramdef>XawTextPosition <parameter>pos2</parameter></paramdef>
   <paramdef>Boolean<parameter> highlight</parameter></paramdef>
 </funcprototype>
 </funcsynopsis>
@@ -287,7 +289,8 @@ widget desires to change the state of, or move the insert point.
 <funcprototype>
   <funcdef>void<function> InsertCursor</function></funcdef>
   <paramdef>Widget<parameter> w</parameter></paramdef>
-  <paramdef>Positionx,<parameter> y</parameter></paramdef>
+  <paramdef>Position <parameter>x</parameter></paramdef>
+  <paramdef>Position <parameter>y</parameter></paramdef>
   <paramdef>XawTextInsertState<parameter> state</parameter></paramdef>
 </funcprototype>
 </funcsynopsis>
@@ -358,8 +361,10 @@ This behavior will be used if you specify
 <funcprototype>
   <funcdef>void<function> ClearToBackground</function></funcdef>
   <paramdef>Widget<parameter> w</parameter></paramdef>
-  <paramdef>Positionx,<parameter> y</parameter></paramdef>
-  <paramdef>Dimensionwidth,<parameter> height</parameter></paramdef>
+  <paramdef>Position <parameter>x</parameter></paramdef>
+  <paramdef>Position <parameter>y</parameter></paramdef>
+  <paramdef>Dimension <parameter>width</parameter></paramdef>
+  <paramdef>Dimension <parameter>height</parameter></paramdef>
 </funcprototype>
 </funcsynopsis>
 <!-- .FN -->
@@ -433,10 +438,12 @@ location the Text widget uses the function <xref linkend='FindPosition' xrefstyl
   <funcdef>void<function> FindPosition</function></funcdef>
   <paramdef>Widget<parameter> w</parameter></paramdef>
   <paramdef>XawTextPosition<parameter> fromPos</parameter></paramdef>
-  <paramdef>intfromX,<parameter> width</parameter></paramdef>
+  <paramdef>int <parameter>fromX</parameter></paramdef>
+  <paramdef>int <parameter>width</parameter></paramdef>
   <paramdef>Boolean<parameter> stopAtWordBreak</parameter></paramdef>
   <paramdef>XawTextPosition<parameter> *pos_return</parameter></paramdef>
-  <paramdef>int*width_return,<parameter> *height_return</parameter></paramdef>
+  <paramdef>int <parameter>*width_return</parameter></paramdef>
+  <paramdef>int <parameter>*height_return</parameter></paramdef>
 </funcprototype>
 </funcsynopsis>
 <!-- .FN -->
@@ -547,7 +554,8 @@ function:
   <funcdef>void<function> Resolve</function></funcdef>
   <paramdef>Widget<parameter> w</parameter></paramdef>
   <paramdef>XawTextPosition<parameter> fromPos</parameter></paramdef>
-  <paramdef>intfromX,<parameter> width</parameter></paramdef>
+  <paramdef>int <parameter>fromX</parameter></paramdef>
+  <paramdef>int <parameter>width</parameter></paramdef>
   <paramdef>XawTextPosition<parameter> *pos_return</parameter></paramdef>
 </funcprototype>
 </funcsynopsis>
@@ -631,10 +639,12 @@ line use the function <xref linkend='FindDistance' xrefstyle='select: title'/>.
 <funcprototype>
   <funcdef>void<function> FindDistance</function></funcdef>
   <paramdef>Widget<parameter> w</parameter></paramdef>
-  <paramdef>XawTextPositionfromPos,<parameter> toPos</parameter></paramdef>
+  <paramdef>XawTextPosition <parameter>fromPos</parameter></paramdef>
+  <paramdef>XawTextPosition <parameter>toPos</parameter></paramdef>
   <paramdef>int<parameter> fromX</parameter></paramdef>
   <paramdef>XawTextPosition<parameter> *pos_return</parameter></paramdef>
-  <paramdef>int*width_return,<parameter> *height_return</parameter></paramdef>
+  <paramdef>int <parameter>*width_return</parameter></paramdef>
+  <paramdef>int <parameter>*height_return</parameter></paramdef>
 </funcprototype>
 </funcsynopsis>
 <!-- .FN -->
@@ -825,7 +835,8 @@ pixels to be the number of characters times the figure width of
 <funcprototype>
   <funcdef>void<function> SetTabs</function></funcdef>
   <paramdef>Widget<parameter> w</parameter></paramdef>
-  <paramdef>inttab_count,<parameter> *tabs</parameter></paramdef>
+  <paramdef>int <parameter>tab_count</parameter></paramdef>
+  <paramdef>int <parameter>*tabs</parameter></paramdef>
 </funcprototype>
 </funcsynopsis>
 <!-- .FN -->

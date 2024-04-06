@@ -657,7 +657,8 @@ To change the list that is displayed, use
   <funcdef>void<function> XawListChange</function></funcdef>
   <paramdef>Widget<parameter> w</parameter></paramdef>
   <paramdef>String*<parameter> list</parameter></paramdef>
-  <paramdef>intnitems,<parameter> longest</parameter></paramdef>
+  <paramdef>int <parameter>nitems</parameter></paramdef>
+  <paramdef>int <parameter>longest</parameter></paramdef>
   <paramdef>Boolean<parameter> resize</parameter></paramdef>
 </funcprototype>
 </funcsynopsis>
