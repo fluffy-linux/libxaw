@@ -658,7 +658,6 @@ use <xref linkend='XawToggleGetCurrent' xrefstyle='select: title'/>.
 <funcsynopsis id='XawToggleGetCurrent'>
 <funcprototype>
   <funcdef>XtPointer<function> XawToggleGetCurrent</function></funcdef>
-  <paramdef>XtPointer<parameter> XawToggleGetCurrent(radio_group)</parameter></paramdef>
   <paramdef>Widget<parameter> radio_group</parameter></paramdef>
 </funcprototype>
 </funcsynopsis>
@@ -694,7 +693,6 @@ To change the Toggle that is currently set in a radio group use
 <funcsynopsis id='XawToggleSetCurrent'>
 <funcprototype>
   <funcdef>void<function> XawToggleSetCurrent</function></funcdef>
-  <paramdef>voidXawToggleSetCurrent(radio_group,<parameter> radio_data)</parameter></paramdef>
   <paramdef>Widget<parameter> radio_group</parameter></paramdef>
   <paramdef>XtPointer<parameter> radio_data</parameter></paramdef>
 </funcprototype>
@@ -747,7 +745,6 @@ To unset all Toggle widgets in a radio group use
 <funcsynopsis id='XawToggleUnsetCurrent'>
 <funcprototype>
   <funcdef>void<function> XawToggleUnsetCurrent</function></funcdef>
-  <paramdef>void<parameter> XawToggleUnsetCurrent(radio_group)</parameter></paramdef>
   <paramdef>Widget<parameter> radio_group</parameter></paramdef>
 </funcprototype>
 </funcsynopsis>
