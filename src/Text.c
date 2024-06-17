@@ -3126,15 +3126,15 @@ _XawTextSelectionList(TextWidget ctx, String *list, Cardinal nelems)
 {
     Atom *sel = ctx->text.s.selections;
     Display *dpy = XtDisplay((Widget)ctx);
-    int n;
 
     if (nelems > (Cardinal)ctx->text.s.array_size) {
 	sel = (Atom *)XtRealloc((char *)sel, (Cardinal)(sizeof(Atom) * (size_t)nelems));
 	ctx->text.s.array_size = (int)nelems;
 	ctx->text.s.selections = sel;
     }
-    for (n = (int)nelems; --n >= 0; sel++, list++)
-	*sel = XInternAtom(dpy, *list, False);
+
+    XInternAtoms(dpy, (char **)list, nelems, False, sel);
+
     ctx->text.s.atom_count = (int)nelems;
 
     return (ctx->text.s.selections);
