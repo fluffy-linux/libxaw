@@ -13,3 +13,5 @@ LDADD= $(top_builddir)/src/libXaw7.la $(XAW7_LIBS)
 TESTS_ENVIRONMENT = $(MALLOC_DEBUG_ENV)
 
 endif ENABLE_UNIT_TESTS
+
+EXTRA_DIST = readme.md
