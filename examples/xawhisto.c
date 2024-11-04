@@ -21,14 +21,14 @@ static void update(XtPointer client_data, XtIntervalId * id)
     sprintf(buf, "% 2d%%", i);
     XtVaSetValues(command, XtNlabel, buf, NULL);
     XawScrollbarSetThumb(scrollbar, 0.0, (i / 100.0));
-    i ++;
+    i++;
     i %= 100;
     timerId = XtAppAddTimeOut(app_context, 500 , update, app_context);
 }
 
 static void cmd_cb(Widget w, XtPointer client_data, XtPointer call_data)
 {
-	XtAppSetExitFlag(XtWidgetToApplicationContext(w));
+    XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
 
 int main(int argc, char **argv)
@@ -77,5 +77,6 @@ int main(int argc, char **argv)
     XtRealizeWidget(topLevel);
     timerId = XtAppAddTimeOut(app_context, 0, update, app_context);
     XtAppMainLoop(app_context);
+
     return 0;
 }

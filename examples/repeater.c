@@ -10,68 +10,68 @@ static int counter;
 static void
 quit_cb(Widget w, XtPointer client_data, XtPointer call_data)
 {
-        XtAppSetExitFlag(XtWidgetToApplicationContext(w));
+    XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
 
 static void
-start_cb(Widget w, XtPointer ptr, XtPointer arg) 
+start_cb(Widget w, XtPointer ptr, XtPointer arg)
 {
-#ifdef DEBUG	
-	puts("Start");
+#ifdef DEBUG
+    puts("Start");
 #endif
 }
 
 static void
-do_cb(Widget w, XtPointer ptr, XtPointer arg) 
+do_cb(Widget w, XtPointer ptr, XtPointer arg)
 {
-	char buf[10];
-	Widget show= (Widget)ptr;
-	counter++;
-	snprintf(buf,10,"%d",counter);
-	XtVaSetValues(show,XtNlabel,buf,NULL);
+    char buf[10];
+    Widget show= (Widget)ptr;
+    counter++;
+    snprintf(buf, 10, "%d", counter);
+    XtVaSetValues(show, XtNlabel, buf, NULL);
 #ifdef DEBUG
-	puts("counter");
+    puts("counter");
 #endif
 }
 
-
 static void
-stop_cb(Widget w, XtPointer ptr, XtPointer arg) 
+stop_cb(Widget w, XtPointer ptr, XtPointer arg)
 {
-	counter=0;
+    counter=0;
 #ifdef DEBUG
-	puts("reset counter");
+    puts("reset counter");
 #endif
 }
 
 int main(int argc, char **argv)
 {
-  Widget toplevel,box,command,rep;
-  XtAppContext app_con;
-  toplevel = XtAppInitialize(&app_con, "demo", NULL, 0,
-			     &argc, argv, NULL,
-			     NULL, 0);
+    Widget toplevel, box, command, rep;
+    XtAppContext app_con;
 
-  box = XtCreateManagedWidget("box", boxWidgetClass, toplevel, NULL, 0);
-    
-  command = XtVaCreateManagedWidget("cmd",
-				    commandWidgetClass,  box,
-				    XtNlabel, "EXIT",
-				    NULL);
-  XtAddCallback(command, XtNcallback, quit_cb, NULL);
+    toplevel = XtAppInitialize(&app_con, "demo", NULL, 0,
+			       &argc, argv, NULL,
+			       NULL, 0);
 
-  rep=XtVaCreateManagedWidget("Repeater",
-			      repeaterWidgetClass,
-			      box,  XtNlabel,"hitme",NULL);
+    box = XtCreateManagedWidget("box", boxWidgetClass, toplevel, NULL, 0);
 
-  XtAddCallback(rep,XtNstartCallback,start_cb,command);
+    command = XtVaCreateManagedWidget("cmd",
+				      commandWidgetClass,  box,
+				      XtNlabel, "EXIT",
+				      NULL);
+    XtAddCallback(command, XtNcallback, quit_cb, NULL);
 
-  XtAddCallback(rep,XtNcallback,do_cb,command);
+    rep  =  XtVaCreateManagedWidget("Repeater",
+			            repeaterWidgetClass,
+			            box, XtNlabel, "hitme", NULL);
 
-  XtAddCallback(rep,XtNstopCallback,stop_cb,command);
-    
-  XtRealizeWidget(toplevel);
+    XtAddCallback(rep, XtNstartCallback, start_cb, command);
 
-  XtAppMainLoop(app_con);
-  exit(0);
+    XtAddCallback(rep, XtNcallback, do_cb, command);
+
+    XtAddCallback(rep, XtNstopCallback, stop_cb, command);
+
+    XtRealizeWidget(toplevel);
+
+    XtAppMainLoop(app_con);
+    exit(0);
 }
