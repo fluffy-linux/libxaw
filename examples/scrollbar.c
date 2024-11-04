@@ -1,4 +1,3 @@
-#define _GNU_SOURCE
 #include <stdlib.h>
 #include <stdio.h>
 #include <X11/StringDefs.h>
@@ -8,30 +7,49 @@
 #include <Xaw/Command.h>
 
 static void
-quit_cb(Widget w, XtPointer client_data, XtPointer call_data)
+quit_cb(Widget w, XtPointer client_data _X_UNUSED, XtPointer call_data _X_UNUSED)
 {
     XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
 
-static void
-scroll_cb(Widget widget, XtPointer label_ptr, XtPointer value_ptr)
+#define recur(func) \
+	1 + ((value > 0) \
+	     ? func(value / 10) \
+	     : ((value < 0) \
+	        ? func(-value / 10) \
+	        : 0))
+
+static size_t long_len(long value)
 {
-    long value =  (long)value_ptr;
+    return recur(long_len);
+}
+
+static size_t float_len(float value)
+{
+    return recur(float_len);
+}
+
+static void
+scroll_cb(Widget widget _X_UNUSED, XtPointer label_ptr, XtPointer value_ptr)
+{
+    long value   = (long) value_ptr;
     Widget label = (Widget) label_ptr;
-    char *msg=NULL;
-    asprintf(&msg, "%ld", value);
-    XtVaSetValues( label, XtNlabel, msg,     NULL);
+    size_t needs = long_len(value);
+    char *msg    = malloc(needs + 1);
+    snprintf(msg, needs, "%ld", value);
+    XtVaSetValues(label, XtNlabel, msg, NULL);
     free(msg);
 }
 
 static void
-jump_cb(Widget widget, XtPointer label_ptr, XtPointer value_ptr)
+jump_cb(Widget widget _X_UNUSED, XtPointer label_ptr, XtPointer value_ptr)
 {
-    float value =  *(float *)value_ptr;
+    float value  = *(float *)value_ptr;
     Widget label = (Widget) label_ptr;
-    char *msg=NULL;
-    asprintf(&msg, "%lf", value);
-    XtVaSetValues( label, XtNlabel, msg,     NULL);
+    size_t needs = float_len(value);
+    char *msg    = malloc(needs + 1);
+    snprintf(msg, needs, "%lf", value);
+    XtVaSetValues(label, XtNlabel, msg, NULL);
     free(msg);
 }
 

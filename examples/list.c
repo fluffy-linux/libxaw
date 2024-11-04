@@ -6,7 +6,7 @@
 #include <Xaw/Viewport.h>
 #include <Xaw/Command.h>
 
-static void quit_CB(Widget w, XtPointer closure, XtPointer call_data)
+static void quit_CB(Widget w, XtPointer closure, XtPointer call_data _X_UNUSED)
 {
    Widget lst = closure;
    XawListReturnStruct *ret;

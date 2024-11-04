@@ -6,13 +6,13 @@
 #include <Xaw/StripChart.h>
 
 static void
-quit_cb(Widget w, XtPointer client_data, XtPointer call_data)
+quit_cb(Widget w, XtPointer client_data _X_UNUSED, XtPointer call_data _X_UNUSED)
 {
     XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
 
 static void
-getvalue_cb(Widget widget, XtPointer label_ptr, XtPointer value_ptr)
+getvalue_cb(Widget widget _X_UNUSED, XtPointer label_ptr _X_UNUSED, XtPointer value_ptr)
 {
     static double dbl = 0, delta = 0.1;
     double *ret = (double *)value_ptr;

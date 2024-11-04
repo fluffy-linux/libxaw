@@ -9,13 +9,13 @@ static Widget toggle[3];
 static Widget    radio_group;
 
 static void
-quit_cb(Widget w, XtPointer client_data, XtPointer call_data)
+quit_cb(Widget w, XtPointer client_data _X_UNUSED, XtPointer call_data _X_UNUSED)
 {
     XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
 
 static void
-getdata_cb(Widget w, XtPointer client_data, XtPointer call_data)
+getdata_cb(Widget w _X_UNUSED, XtPointer client_data _X_UNUSED, XtPointer call_data _X_UNUSED)
 {
     char *radio_data=XawToggleGetCurrent(radio_group);
     if (radio_data)
@@ -25,16 +25,16 @@ getdata_cb(Widget w, XtPointer client_data, XtPointer call_data)
 }
 
 static void
-unset_cb(Widget w, XtPointer client_data, XtPointer call_data)
+unset_cb(Widget w _X_UNUSED, XtPointer client_data _X_UNUSED, XtPointer call_data _X_UNUSED)
 {
     XawToggleUnsetCurrent(radio_group);
 }
 
 
 static void
-reset_cb(Widget w, XtPointer client_data, XtPointer call_data)
+reset_cb(Widget w _X_UNUSED, XtPointer client_data _X_UNUSED, XtPointer call_data _X_UNUSED)
 {
-    XawToggleSetCurrent(radio_group, "3397");
+    XawToggleSetCurrent(radio_group, (XtPointer) "3397");
 }
 
 

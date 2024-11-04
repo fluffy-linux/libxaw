@@ -11,7 +11,7 @@
 	the other is used to fill the background.
 */
 
-static void ac_set ( Widget w, XEvent *event, String *params, Cardinal *num_params )
+static void ac_set ( Widget w, XEvent *event _X_UNUSED, String *params _X_UNUSED, Cardinal *num_params  _X_UNUSED)
 {
     GC gc1, gc2;
     XGCValues  values;
@@ -38,7 +38,7 @@ static void ac_set ( Widget w, XEvent *event, String *params, Cardinal *num_para
 
 
 static void
-quit_cb(Widget w, XtPointer data, XtPointer call_data)
+quit_cb(Widget w, XtPointer data _X_UNUSED, XtPointer call_data _X_UNUSED)
 {
      XtAppSetExitFlag( XtWidgetToApplicationContext(w) );
 }

@@ -7,13 +7,13 @@
 #include <Xaw/Command.h>
 
 static void
-quit_cb(Widget w, XtPointer client_data, XtPointer call_data)
+quit_cb(Widget w, XtPointer client_data _X_UNUSED, XtPointer call_data _X_UNUSED)
 {
     XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
 
 static void
-getnumsub_cb(Widget w, XtPointer client_data, XtPointer call_data)
+getnumsub_cb(Widget w, XtPointer client_data _X_UNUSED, XtPointer call_data _X_UNUSED)
 {
     Widget p = XtParent(w);
     char 	buf[80];
@@ -25,7 +25,7 @@ getnumsub_cb(Widget w, XtPointer client_data, XtPointer call_data)
 }
 
 static void
-refigure_cb(Widget w, XtPointer client_data, XtPointer call_data)
+refigure_cb(Widget w, XtPointer client_data _X_UNUSED, XtPointer call_data _X_UNUSED)
 {
     Widget p = XtParent(w);
     XawPanedSetRefigureMode(p, False);

@@ -8,13 +8,13 @@
 static int counter;
 
 static void
-quit_cb(Widget w, XtPointer client_data, XtPointer call_data)
+quit_cb(Widget w, XtPointer client_data _X_UNUSED, XtPointer call_data _X_UNUSED)
 {
     XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
 
 static void
-start_cb(Widget w, XtPointer ptr, XtPointer arg)
+start_cb(Widget w _X_UNUSED, XtPointer ptr _X_UNUSED, XtPointer arg _X_UNUSED)
 {
 #ifdef DEBUG
     puts("Start");
@@ -22,7 +22,7 @@ start_cb(Widget w, XtPointer ptr, XtPointer arg)
 }
 
 static void
-do_cb(Widget w, XtPointer ptr, XtPointer arg)
+do_cb(Widget w _X_UNUSED, XtPointer ptr _X_UNUSED, XtPointer arg _X_UNUSED)
 {
     char buf[10];
     Widget show= (Widget)ptr;
@@ -35,7 +35,7 @@ do_cb(Widget w, XtPointer ptr, XtPointer arg)
 }
 
 static void
-stop_cb(Widget w, XtPointer ptr, XtPointer arg)
+stop_cb(Widget w _X_UNUSED, XtPointer ptr _X_UNUSED, XtPointer arg _X_UNUSED)
 {
     counter=0;
 #ifdef DEBUG

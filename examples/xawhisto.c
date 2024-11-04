@@ -13,20 +13,20 @@ static Widget scrollbar;
 static Widget command;
 static XtIntervalId timerId;
 
-static void update(XtPointer client_data, XtIntervalId * id)
+static void update(XtPointer client_data _X_UNUSED, XtIntervalId * id _X_UNUSED)
 {
     char buf[28];
     static int i = 1;
 
     sprintf(buf, "% 2d%%", i);
     XtVaSetValues(command, XtNlabel, buf, NULL);
-    XawScrollbarSetThumb(scrollbar, 0.0, (i / 100.0));
+    XawScrollbarSetThumb(scrollbar, 0.0, (float) (i / 100.0));
     i++;
     i %= 100;
     timerId = XtAppAddTimeOut(app_context, 500 , update, app_context);
 }
 
-static void cmd_cb(Widget w, XtPointer client_data, XtPointer call_data)
+static void cmd_cb(Widget w, XtPointer client_data _X_UNUSED, XtPointer call_data _X_UNUSED)
 {
     XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
