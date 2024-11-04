@@ -19,39 +19,38 @@
  OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  SOFTWARE.
 
-The examples are intended to test the diffent xaw widgets.
-Every program should provide an example for one widget and if possible
-also support functions. Everyone is invited to add more.
-The progras  make use of label and/or command widget so there is no
-extra program to show it use. All programs support the standard libXt
-command line options.
+The examples are intended to test the different Xaw widgets.  Every program
+should provide an example for one widget and if possible also support
+functions.  Everyone is invited to add more.  Because the programs make use of
+label and/or command widget, there is no separate program to show its use. 
+All of the programs support the standard libXt command line options.
 
-list
+*list*  
 	select one or none from the list
 
-menu
+*menu*  
 	press the menubutton and see the menu
 
-pane
+*pane*  
 	see the use of a pane widget
 
-repeater
+*repeater*  
 	the repeater widget, press the button and keep it pressed
 
-scrollbar
-	see the scrollbar moving relativ and absolut
+*scrollbar*  
+	see the scrollbar moving relative and absolute
 
-strip
+*strip*  
 	a dynamic widget showing a simple graphic
 
-toggle
+*toggle*  
 	select, unselect one of many buttons
 
-viewport
+*viewport*  
 	shrink the window, select any of the buttons
 
-xawhisto
-    use the scollbar to show a value
+*xawhisto*  
+	use the scollbar to show a value
 
-simple
-    use the simple widget to show the xlogo, needs libXmu
+*simple*  
+	use the simple widget to show the X logo, needs libXmu
