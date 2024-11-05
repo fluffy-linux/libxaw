@@ -3133,7 +3133,7 @@ _XawTextSelectionList(TextWidget ctx, String *list, Cardinal nelems)
 	ctx->text.s.selections = sel;
     }
 
-    XInternAtoms(dpy, (char **)list, nelems, False, sel);
+    XInternAtoms(dpy, (char **)list, (int) nelems, False, sel);
 
     ctx->text.s.atom_count = (int)nelems;
 
