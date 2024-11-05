@@ -13,7 +13,7 @@ quit_cb(Widget w, XtPointer client_data _X_UNUSED, XtPointer call_data _X_UNUSED
 }
 
 #define recur(func) \
-	1 + ((value > 0) \
+	1 + ((value > 1) \
 	     ? func(value / 10) \
 	     : ((value < 0) \
 	        ? func(-value / 10) \
