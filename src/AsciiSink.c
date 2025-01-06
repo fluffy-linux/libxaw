@@ -446,6 +446,8 @@ AsciiPreparePaint(Widget w, int y, int line,
     XawTextBlock block;
     XFontStruct *font;
 
+    if (XtClass(w) != (WidgetClass) &asciiSinkClassRec)
+	return;
     if (!sink->ascii_sink.echo)
 	return;
 
@@ -746,6 +748,9 @@ AsciiDoPaint(Widget w)
     XRectangle rect;
     int width, height, line_width = -1;
     XGCValues values;
+
+    if (XtClass(w) != (WidgetClass) &asciiSinkClassRec)
+	return;
 
     /* pass 1: clear clipping areas */
     /* XXX Don't use XDrawImageString because the font may be italic, and
