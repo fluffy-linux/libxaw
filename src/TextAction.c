@@ -1155,7 +1155,7 @@ _LoseSelection(Widget w, Atom *selection, char **contents _X_UNUSED, int *length
     int i;
     XawTextSelectionSalt *salt, *prevSalt, *nextSalt;
 
-    prevSalt = 0;
+    prevSalt = NULL;
     for (salt = ctx->text.salt2; salt; salt = nextSalt) {
 	atomP = salt->s.selections;
 	nextSalt = salt->next;

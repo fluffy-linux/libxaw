@@ -852,7 +852,7 @@ XawMultiSrcSetValues(Widget current, Widget request _X_UNUSED, Widget cnew,
 	 != src->multi_src.piece_size) {
 	char * mb_string = StorePiecesInString(old_src);
 
-	if (mb_string != 0) {
+	if (mb_string != NULL) {
 	    FreeAllPieces(old_src);
 	    LoadPieces(src, NULL, mb_string);
 	    XtFree(mb_string);
@@ -966,7 +966,7 @@ _XawMultiSave(Widget w)
 
 	mb_string = StorePiecesInString(src);
 
-	if (mb_string != 0) {
+	if (mb_string != NULL) {
 	    if (WriteToFile(mb_string, (String)src->multi_src.string) == False) {
 		XtFree(mb_string);
 		return (False);
@@ -994,7 +994,7 @@ _XawMultiSave(Widget w)
 	   disk.  -Sheeran */
 	mb_string = StorePiecesInString(src);
 
-	if (mb_string == 0) {
+	if (mb_string == NULL) {
 	    /* If the buffer holds bad chars, don't touch it... */
 	    XtAppWarningMsg(app_con,
 			    "convertError", "multiSource", "XawError",
@@ -1042,7 +1042,7 @@ _XawMultiSaveAsFile(Widget w, _Xconst char* name)
     MultiSrcObject src = (MultiSrcObject)w;
     char *mb_string = StorePiecesInString(src);
 
-    if (mb_string != 0) {
+    if (mb_string != NULL) {
 	Bool ret = WriteToFile(mb_string, (String)name);
 	XtFree(mb_string);
 
@@ -1217,7 +1217,7 @@ InitStringOrFile(MultiSrcObject src, Bool newString)
 	    if (src->multi_src.string == NULL)
 		XtErrorMsg("NoFile", "multiSourceCreate", "XawError",
 			   "Creating a read only disk widget and no file specified.",
-			   NULL, 0);
+			   NULL, NULL);
 	    open_mode = O_RDONLY | O_CLOEXEC;
 	    fdopen_mode = "r";
 	    break;
@@ -1339,7 +1339,7 @@ LoadPieces(MultiSrcObject src, FILE *file, char *string)
 	    local_str = _XawTextMBToWC(d, temp_mb_holder, &local_length);
 	    src->multi_src.length = local_length;
 
-	    if (local_str == 0) {
+	    if (local_str == NULL) {
 		String params[2];
 		Cardinal num_params;
 		static char err_text[] =
@@ -1612,7 +1612,7 @@ GetDefaultPieceSize(Widget w _X_UNUSED, int offset _X_UNUSED, XrmValue *value)
 {
     static XPointer pagesize;
 
-    if (pagesize == 0) {
+    if (pagesize == NULL) {
 	pagesize = (XPointer)((long)_XawGetPageSize());
 	if (pagesize < (XPointer)BUFSIZ)
 	    pagesize = (XPointer)BUFSIZ;

@@ -921,7 +921,7 @@ XawTextInitialize(Widget request _X_UNUSED, Widget cnew,
     ctx->text.file_insert = NULL;
     ctx->text.search = NULL;
     ctx->text.update = XmuNewScanline(0, 0, 0);
-    ctx->text.gc = XtGetGC(cnew, 0, 0);
+    ctx->text.gc = XtGetGC(cnew, 0, NULL);
     ctx->text.hasfocus = False;
     ctx->text.margin = ctx->text.r_margin; /* Structure copy */
     ctx->text.left_margin = ctx->text.r_margin.left;
@@ -2271,7 +2271,7 @@ TextLoseSelection(Widget w, Atom *selection)
     if (ctx->text.s.atom_count == 0)
 	ModifySelection(ctx, ctx->text.insertPos, ctx->text.insertPos);
 
-    prevSalt = 0;
+    prevSalt = NULL;
     for (salt = ctx->text.salt; salt; salt = nextSalt) {
 	atomP = salt->s.selections;
 	nextSalt = salt->next;
