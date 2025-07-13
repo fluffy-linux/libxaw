@@ -26,7 +26,7 @@
 .\"
 .\" Author: Paulo César Pereira de Andrade
 .\"
-.TH Xaw __libmansuffix__ __vendorversion__
+.TH Xaw __libmansuffix__ 2024-02-29 __vendorversion__
 .de TQ
 .ns
 .TP
@@ -48,7 +48,9 @@ these changes as well as some of the common interfaces between its version
 and the previous X Consortium release (Xaw6).
 .PP
 The bulk of the Xaw documentation is located in the API specification
-which may be installed in __docdir__, or found on the X.Org website.
+which may be installed in
+.BR __docdir__ ,
+or found on the X.Org website.
 .SH ACTIONS
 All of the \fIXaw\fR widgets now have the additional translations
 .B call-proc, declare, get-values
