@@ -914,6 +914,7 @@ Layout(Widget w, Bool xfree, Bool yfree, Dimension *width, Dimension *height)
 		|| (lw->list.ncols = wid / lw->list.col_width) <= 0)
 		lw->list.ncols = 1;
 	}
+	lw->list.nrows = ((lw->list.nitems - 1) / lw->list.ncols) + 1;
 	width2 = (unsigned long)((lw->list.ncols * lw->list.col_width)
 		  + (lw->list.internal_width << 1));
 	height2 = (unsigned long)((lw->list.nrows * lw->list.row_height)
