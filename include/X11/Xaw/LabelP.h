@@ -108,7 +108,7 @@ typedef struct _LabelRec {
     LabelPart	label;
 } LabelRec;
 
-#define LEFT_OFFSET(lw) ((lw)->label.left_bitmap \
+#define LEFT_OFFSET(lw) ((lw)->label.left_bitmap && (lw)->label.pixmap == None \
 			 ? (lw)->label.lbm_width + (lw)->label.internal_width \
 			 : 0)
 
