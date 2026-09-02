@@ -295,7 +295,7 @@ SetTextWidthAndHeight(LabelWidget lw)
 		       &width, &height, &bw, &depth)) {
 	    lw->label.label_height = (Dimension)height;
 	    lw->label.label_width = (Dimension)width;
-	    lw->label.label_len = (Dimension)depth;
+	    lw->label.depth = depth;
 	    return;
 	}
     }
@@ -457,12 +457,12 @@ set_bitmap_info(LabelWidget lw)
 {
     Window root;
     int x, y;
-    unsigned int bw, depth;
+    unsigned int bw;
 
-    if (!(lw->label.left_bitmap
+    if (lw->label.pixmap || !(lw->label.left_bitmap
 	&& XGetGeometry(XtDisplay(lw), lw->label.left_bitmap, &root, &x, &y,
 			&lw->label.lbm_width, &lw->label.lbm_height,
-			&bw, &depth)))
+			&bw, &lw->label.depth)))
 	lw->label.lbm_width = lw->label.lbm_height = 0;
 
     compute_bitmap_offsets(lw);
@@ -522,11 +522,18 @@ XawLabelRedisplay(Widget gw, XEvent *event, Region region)
 	Position ksy = w->label.label_y;
 
 	/* display left bitmap */
-	if (w->label.left_bitmap && w->label.lbm_width != 0)
-	    XCopyPlane (XtDisplay(gw), w->label.left_bitmap, XtWindow(gw), gc,
-			0, 0, w->label.lbm_width, w->label.lbm_height,
-			w->label.internal_width,
-			w->label.internal_height + w->label.lbm_y, 1L);
+	if (w->label.left_bitmap && w->label.lbm_width != 0) {
+	    if (w->label.depth == 1)
+	        XCopyPlane (XtDisplay(gw), w->label.left_bitmap, XtWindow(gw),
+		            gc, 0, 0, w->label.lbm_width, w->label.lbm_height,
+			    w->label.internal_width,
+			    w->label.internal_height + w->label.lbm_y, 1L);
+	    else
+	        XCopyArea (XtDisplay(gw), w->label.left_bitmap, XtWindow(gw),
+		           gc, 0, 0, w->label.lbm_width, w->label.lbm_height,
+			   w->label.internal_width,
+			   w->label.internal_height + w->label.lbm_y);
+	}
 
 	if (w->simple.international == True) {
 	    XFontSetExtents *ext = XExtentsOfFontSet(w->label.fontset);
@@ -577,7 +584,7 @@ XawLabelRedisplay(Widget gw, XEvent *event, Region region)
 	    }
 	}
     }
-    else if (w->label.label_len == 1)
+    else if (w->label.depth == 1)
 	XCopyPlane(XtDisplay(gw), w->label.pixmap, XtWindow(gw), gc,
 		   0, 0, w->label.label_width, w->label.label_height,
 		   w->label.label_x, w->label.label_y, 1L);
