@@ -92,12 +92,10 @@ typedef struct {
     Dimension	label_width;
     Dimension	label_height;
     Dimension	label_len;
-    int		lbm_y;			 /* where in label */
     unsigned int lbm_width, lbm_height;	 /* size of pixmap */
     unsigned int depth;			 /* depth of pixmaps */
-
 #ifndef OLDXAW
-    XtPointer pad[3];	/* for future use and keep binary compatibility */
+    XtPointer pad[4];	/* for future use and keep binary compatibility */
 #endif
 } LabelPart;
 

@@ -80,12 +80,11 @@ static Boolean XawLabelSetValues(Widget, Widget, Widget,
 /*
  * Prototypes
  */
-static void compute_bitmap_offsets(LabelWidget);
 static void GetGrayGC(LabelWidget);
 static void GetNormalGC(LabelWidget);
 static void _Reposition(LabelWidget, unsigned int, unsigned int,
 			Position*, Position*);
-static void set_bitmap_info(LabelWidget);
+static void get_lbm_dimensions(LabelWidget);
 static void SetTextWidthAndHeight(LabelWidget);
 
 /*
@@ -438,22 +437,7 @@ GetGrayGC(LabelWidget lw)
 }
 
 static void
-compute_bitmap_offsets(LabelWidget lw)
-{
-    /*
-     * bitmap will be eventually be displayed at
-     * (internal_width, internal_height + lbm_y)
-     */
-    if (lw->label.lbm_height != 0)
-	lw->label.lbm_y = (int)((XtHeight(lw)
-				- ((lw->label.internal_height * 2)
-				+ lw->label.lbm_height)) / 2);
-    else
-	lw->label.lbm_y = 0;
-}
-
-static void
-set_bitmap_info(LabelWidget lw)
+get_lbm_dimensions(LabelWidget lw)
 {
     Window root;
     int x, y;
@@ -464,8 +448,6 @@ set_bitmap_info(LabelWidget lw)
 			&lw->label.lbm_width, &lw->label.lbm_height,
 			&bw, &lw->label.depth)))
 	lw->label.lbm_width = lw->label.lbm_height = 0;
-
-    compute_bitmap_offsets(lw);
 }
 
 /*ARGSUSED*/
@@ -489,10 +471,12 @@ XawLabelInitialize(Widget request _X_UNUSED, Widget cnew,
 
     SetTextWidthAndHeight(lw);
 
+    get_lbm_dimensions(lw);
     if (XtHeight(lw) == 0)
-	XtHeight(lw) = (Dimension)(lw->label.label_height + 2 * lw->label.internal_height);
-
-    set_bitmap_info(lw);		/* need core.height */
+	XtHeight(lw) = (Dimension)(
+	    (lw->label.lbm_height > lw->label.label_height ?
+	        lw->label.lbm_height : lw->label.label_height)
+	    + 2 * lw->label.internal_height);
 
     if (XtWidth(lw) == 0)		/* need label.lbm_width */
 	XtWidth(lw) = (Dimension)(lw->label.label_width
@@ -526,13 +510,13 @@ XawLabelRedisplay(Widget gw, XEvent *event, Region region)
 	    if (w->label.depth == 1)
 	        XCopyPlane (XtDisplay(gw), w->label.left_bitmap, XtWindow(gw),
 		            gc, 0, 0, w->label.lbm_width, w->label.lbm_height,
-			    w->label.internal_width,
-			    w->label.internal_height + w->label.lbm_y, 1L);
+			    w->label.internal_width, ((Position)XtHeight(w) -
+			        (Position)w->label.lbm_height)/2, 1L);
 	    else
 	        XCopyArea (XtDisplay(gw), w->label.left_bitmap, XtWindow(gw),
 		           gc, 0, 0, w->label.lbm_width, w->label.lbm_height,
-			   w->label.internal_width,
-			   w->label.internal_height + w->label.lbm_y);
+			   w->label.internal_width, ((Position)XtHeight(w) -
+			        (Position)w->label.lbm_height)/2);
 	}
 
 	if (w->simple.international == True) {
@@ -631,7 +615,6 @@ XawLabelResize(Widget w)
     Position dx, dy;
 
     _Reposition(lw, XtWidth(w), XtHeight(w), &dx, &dy);
-    compute_bitmap_offsets(lw);
 }
 
 #define PIXMAP 0
@@ -694,11 +677,12 @@ XawLabelSetValues(Widget current, Widget request, Widget cnew,
 
     /* recalculate the window size if something has changed */
     if (newlw->label.resize && was_resized) {
+        get_lbm_dimensions(newlw);
 	if (XtHeight(curlw) == XtHeight(reqlw) && !checks[HEIGHT])
-	    XtHeight(newlw) = (Dimension)(newlw->label.label_height +
-			      (newlw->label.internal_height << 1));
-
-	set_bitmap_info(newlw);
+	    XtHeight(newlw) = (Dimension)(
+	        (newlw->label.lbm_height > newlw->label.label_height ?
+	            newlw->label.lbm_height : newlw->label.label_height) +
+		(newlw->label.internal_height << 1));
 
 	if (XtWidth(curlw) == XtWidth(reqlw) && !checks[WIDTH])
 	    XtWidth(newlw) = (Dimension)(newlw->label.label_width
@@ -757,8 +741,10 @@ XawLabelQueryGeometry(Widget w, XtWidgetGeometry *intended,
     preferred->width = (Dimension)(lw->label.label_width
                                    + (unsigned)(lw->label.internal_width << 1)
                                    + LEFT_OFFSET(lw));
-    preferred->height = (Dimension)(lw->label.label_height +
-			(lw->label.internal_height << 1));
+    preferred->height = (Dimension)(
+        (lw->label.lbm_height > lw->label.label_height ?
+	    lw->label.lbm_height : lw->label.label_height) +
+	(lw->label.internal_height << 1));
 
     if (((intended->request_mode & (CWWidth | CWHeight)) == (CWWidth | CWHeight))
 	&& intended->width == preferred->width
