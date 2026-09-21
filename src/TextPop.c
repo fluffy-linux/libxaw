@@ -648,7 +648,8 @@ AddSearchChildren(Widget form, String ptr, Widget tw)
     Cardinal num_args;
     Widget cancel, search_button, s_label, s_text, r_text;
     XtTranslations trans;
-    struct SearchAndReplace *search = ((TextWidget)tw)->text.search;
+    TextWidget ctx = (TextWidget)tw;
+    struct SearchAndReplace *search = ctx->text.search;
 
     num_args = 0;
     XtSetArg(args[num_args], XtNleft, XtChainLeft);	num_args++;
@@ -702,7 +703,7 @@ AddSearchChildren(Widget form, String ptr, Widget tw)
     }
 
 #ifndef OLDXAW
-    if (XawTextFormat((TextWidget)tw, XawFmt8Bit)) {
+    if (XawTextFormat(ctx, XawFmt8Bit)) {
 	num_args = 0;
 	XtSetArg(args[num_args], XtNlabel, "Case Sensitive");	num_args++;
 	XtSetArg(args[num_args], XtNfromVert, search->label2);	num_args++;
@@ -734,6 +735,8 @@ AddSearchChildren(Widget form, String ptr, Widget tw)
     XtSetArg(args[num_args], XtNeditType, XawtextEdit);		num_args++;
     XtSetArg(args[num_args], XtNresizable, True);		num_args++;
     XtSetArg(args[num_args], XtNstring, ptr);			num_args++;
+    XtSetArg(args[num_args], XtNinternational, ctx->simple.international);
+    num_args++;
     s_text = XtCreateManagedWidget("searchText", asciiTextWidgetClass, form,
 				   args, num_args);
     search->search_text = s_text;
@@ -755,6 +758,8 @@ AddSearchChildren(Widget form, String ptr, Widget tw)
     XtSetArg(args[num_args], XtNeditType, XawtextEdit);		num_args++;
     XtSetArg(args[num_args], XtNresizable, True);		num_args++;
     XtSetArg(args[num_args], XtNstring, ""); num_args++;
+    XtSetArg(args[num_args], XtNinternational, ctx->simple.international);
+    num_args++;
     r_text = XtCreateManagedWidget("replaceText", asciiTextWidgetClass,
 				   form, args, num_args);
     search->rep_text = r_text;
