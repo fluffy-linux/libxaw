@@ -699,6 +699,8 @@ Search(Widget w, register XawTextPosition position, XawTextScanDirection dir,
     int cnt;
 
     /* STEP 1: First, a brief sanity check */
+    if (text == NULL || text->length <= 0)
+        return (XawTextSearchError);
     if (dir == XawsdRight)
 	inc = 1;
     else  {
