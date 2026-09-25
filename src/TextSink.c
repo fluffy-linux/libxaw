@@ -1027,59 +1027,31 @@ SetXlfdDefaults(Display *display, XawTextProperty *property)
 
 	    property->xlfd = XrmStringToQuark(xlfd);
 
-	    sep = strchr(sep, '-');     *sep++ = '\0';
-	    property->foundry = XrmStringToQuark(name);
-	    name = sep;
+#define ChopName(target) \
+	    if ((sep = strchr(sep, '-')) == NULL) \
+	        break; \
+	    *sep++ = '\0'; \
+	    target = XrmStringToQuark(name); \
+	    name = sep
 
-	    sep = strchr(sep, '-');	*sep++ = '\0';
-	    property->family = XrmStringToQuark(name);
-	    name = sep;
+	    do {
+		ChopName(property->foundry);
+		ChopName(property->family);
+		ChopName(property->weight);
+		ChopName(property->slant);
+		ChopName(property->setwidth);
+		ChopName(property->addstyle);
+		ChopName(property->pixel_size);
+		ChopName(property->point_size);
+		ChopName(property->res_x);
+		ChopName(property->res_y);
+		ChopName(property->spacing);
+		ChopName(property->avgwidth);
+		ChopName(property->registry);
 
-	    sep = strchr(sep, '-');	*sep++ = '\0';
-	    property->weight = XrmStringToQuark(name);
-	    name = sep;
+		property->encoding = XrmStringToQuark(name);
 
-	    sep = strchr(sep, '-');	*sep++ = '\0';
-	    property->slant = XrmStringToQuark(name);
-	    name = sep;
-
-	    sep = strchr(sep, '-');	*sep++ = '\0';
-	    property->setwidth = XrmStringToQuark(name);
-	    name = sep;
-
-	    sep = strchr(sep, '-');     *sep++ = '\0';
-	    property->addstyle = XrmStringToQuark(name);
-	    name = sep;
-
-	    sep = strchr(sep, '-');     *sep++ = '\0';
-	    property->pixel_size = XrmStringToQuark(name);
-	    name = sep;
-
-	    sep = strchr(sep, '-');     *sep++ = '\0';
-	    property->point_size = XrmStringToQuark(name);
-	    name = sep;
-
-	    sep = strchr(sep, '-');     *sep++ = '\0';
-	    property->res_x = XrmStringToQuark(name);
-	    name = sep;
-
-	    sep = strchr(sep, '-');     *sep++ = '\0';
-	    property->res_y = XrmStringToQuark(name);
-	    name = sep;
-
-	    sep = strchr(sep, '-');     *sep++ = '\0';
-	    property->spacing = XrmStringToQuark(name);
-	    name = sep;
-
-	    sep = strchr(sep, '-');     *sep++ = '\0';
-	    property->avgwidth = XrmStringToQuark(name);
-	    name = sep;
-
-	    sep = strchr(sep, '-');     *sep++ = '\0';
-	    property->registry = XrmStringToQuark(name);
-	    name = sep;
-
-	    property->encoding = XrmStringToQuark(name);
+	    } while (0);
 
 	    XFree(xlfd);
 	}
