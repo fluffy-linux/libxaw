@@ -1524,7 +1524,7 @@ LoadPieces(AsciiSrcObject src, FILE *file, char *string)
 
     if (string == NULL) {
 	if (src->ascii_src.type == XawAsciiFile) {
-	    if (src->ascii_src.length != 0) {
+	    if (src->ascii_src.length != 0 && file != NULL) {
 		left = 0;
 		fseek(file, 0, SEEK_SET);
 		while (left < src->ascii_src.length) {
