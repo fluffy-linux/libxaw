@@ -380,7 +380,7 @@ XawTextSrcSetValues(Widget current _X_UNUSED, Widget request _X_UNUSED, Widget c
 	}
     }
     if (oldtw->textSrc.changed != newtw->textSrc.changed) {
-	if (newtw->textSrc.enable_undo) {
+	if (newtw->textSrc.enable_undo && newtw->textSrc.undo != NULL) {
 	    if (newtw->textSrc.undo->list) {
 		newtw->textSrc.undo->l_no_change =
 		    newtw->textSrc.undo->list->left;
@@ -1716,7 +1716,9 @@ XawTextSourceAnchorAndEntity(Widget w, XawTextPosition position,
     XawTextEntity *pentity, *entity;
     Bool next_anchor = True, retval = False;
 
-    if (anchor->cache && anchor->position + anchor->cache->offset +
+    if (anchor == NULL)
+	entity = NULL;
+    else if (anchor->cache && anchor->position + anchor->cache->offset +
 	anchor->cache->length <= position)
 	pentity = entity = anchor->cache;
     else
@@ -1816,6 +1818,9 @@ XawTextSourceAddEntity(Widget w, int type, int flags, XtPointer data,
 
     /* There is no support for zero length entities for now */
     if (length == 0)
+	return (NULL);
+
+    if (anchor == NULL)
 	return (NULL);
 
     if (anchor->cache && anchor->position + anchor->cache->offset +
@@ -2010,12 +2015,12 @@ _XawTextSourceFindAnchor(Widget w, XawTextPosition position)
     XawTextAnchor *anchor;
 
     anchor = XawTextSourceFindAnchor(w, position);
+    if (anchor != NULL) {
+	position -= position % ANCHORS_DIST;
+	if (position - anchor->position >= ANCHORS_DIST)
+	    return (XawTextSourceAddAnchor(w, position));
 
-    position -= position % ANCHORS_DIST;
-
-    if (position - anchor->position >= ANCHORS_DIST)
-	return (XawTextSourceAddAnchor(w, position));
-
+    }
     return (anchor);
 }
 #endif
