@@ -1909,7 +1909,7 @@ _Xaw_Xlib_ArgsInitProc(String proc_name, String *params, Cardinal *num_params,
 	  read_position((char *)params[0], &string->pos[0]);
 	  read_position((char *)params[1], &string->pos[1]);
 	  string->string = XtNewString(params[2]);
-	  string->length = (int)strlen(string->string);
+	  string->length = (string->string != NULL) ? (int)strlen(string->string) : 0;
 	  retval = string;
 	}
       break;
@@ -2241,7 +2241,9 @@ static int
 bcmp_dlist_class(register _Xconst void *string,
 		 register _Xconst void *dlist)
 {
-  return (strcmp((String)string, (*(XawDLClass **)dlist)->name));
+  return ((string != NULL && dlist != NULL)
+	  ? (strcmp((String)string, (*(XawDLClass **)dlist)->name))
+	  : 0);
 }
 
 static XawDLClass *
