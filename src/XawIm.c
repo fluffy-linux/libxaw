@@ -678,7 +678,7 @@ SizeNegotiation(XawIcTableList p, unsigned int width, unsigned int height)
 	}
 	pe_attr = st_attr = NULL;
 	ic_cnt = 0;
-	if (p->input_style & XIMStatusArea) {
+	if ((p->input_style & XIMStatusArea) && (st_area_needed != NULL)) {
 	    st_area.height = st_area_needed->height;
 	    st_area.x = 0;
 	    st_area.y = (short)(height - st_area.height);
@@ -693,7 +693,7 @@ SizeNegotiation(XawIcTableList p, unsigned int width, unsigned int height)
 	    ADD_IC(XNStatusAttributes);
 	    ADD_IC(st_attr);
 	}
-	if (p->input_style & XIMPreeditArea) {
+	if ((p->input_style & XIMPreeditArea) && (pe_area_needed != NULL)) {
 	    if (p->input_style & XIMStatusArea) {
 		pe_area.x = (short)st_area.width;
 		pe_area.width = (unsigned short)(width - st_area.width);
