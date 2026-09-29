@@ -213,7 +213,11 @@ MultiSinkClassRec multiSinkClassRec = {
     SetTabs,				/* SetTabs */
     GetCursorBounds,			/* GetCursorBounds */
 #ifndef OLDXAW
-    NULL,
+    XtInheritBeginPaint,                /* BeginPaint */
+    XtInheritPreparePaint,              /* PreparePaint */
+    XtInheritDoPaint,                   /* DoPaint */
+    XtInheritEndPaint,                  /* EndPaint */
+    NULL                                /* extension */
 #endif
   },
   /* multi_sink */

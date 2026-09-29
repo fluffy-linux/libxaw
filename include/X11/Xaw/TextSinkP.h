@@ -128,18 +128,6 @@ typedef struct {
     XmuArea *clip, *hightabs;			/* clip list */
     XawTextPaintStruct *paint, *bearings;	/* drawing information */
 } XawTextPaintList;
-
-typedef struct {
-    XtPointer next_extension;
-    XrmQuark record_type;
-    long version;
-    Cardinal record_size;
-    Bool (*BeginPaint)(Widget);
-    void (*PreparePaint)(Widget, int, int,
-			 XawTextPosition, XawTextPosition, Bool);
-    void (*DoPaint)(Widget);
-    Bool (*EndPaint)(Widget);
-} TextSinkExtRec, *TextSinkExt;
 #endif
 
 typedef void (*_XawSinkDisplayTextProc)
@@ -173,6 +161,20 @@ typedef void (*_XawSinkSetTabsProc)
 typedef void (*_XawSinkGetCursorBoundsProc)
      (Widget, XRectangle*);
 
+#ifndef OLDXAW
+typedef Bool (*_XawSinkBeginPaintProc)
+     (Widget);
+
+typedef void (*_XawSinkPreparePaintProc)
+     (Widget, int, int, XawTextPosition, XawTextPosition, Bool);
+
+typedef void (*_XawSinkDoPaintProc)
+     (Widget);
+
+typedef Bool (*_XawSinkEndPaintProc)
+     (Widget);
+#endif
+
 typedef struct _TextSinkClassPart {
     _XawSinkDisplayTextProc DisplayText;
     _XawSinkInsertCursorProc InsertCursor;
@@ -185,7 +187,11 @@ typedef struct _TextSinkClassPart {
     _XawSinkSetTabsProc	SetTabs;
     _XawSinkGetCursorBoundsProc GetCursorBounds;
 #ifndef OLDXAW
-    TextSinkExt extension;
+    _XawSinkBeginPaintProc BeginPaint;
+    _XawSinkPreparePaintProc PreparePaint;
+    _XawSinkDoPaintProc DoPaint;
+    _XawSinkEndPaintProc EndPaint;
+    XtPointer extension;
 #endif
 } TextSinkClassPart;
 
@@ -296,5 +302,11 @@ Bool XawTextSinkEndPaint
 #define XtInheritMaxHeight	   ((_XawSinkMaxHeightProc)_XtInherit)
 #define XtInheritSetTabs	   ((_XawSinkSetTabsProc)_XtInherit)
 #define XtInheritGetCursorBounds   ((_XawSinkGetCursorBoundsProc)_XtInherit)
+#ifndef OLDXAW
+#define XtInheritBeginPaint        ((_XawSinkBeginPaintProc)_XtInherit)
+#define XtInheritPreparePaint      ((_XawSinkPreparePaintProc)_XtInherit)
+#define XtInheritDoPaint           ((_XawSinkDoPaintProc)_XtInherit)
+#define XtInheritEndPaint          ((_XawSinkEndPaintProc)_XtInherit)
+#endif
 
 #endif /* _XawTextSinkP_h */

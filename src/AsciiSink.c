@@ -69,7 +69,6 @@ SOFTWARE.
 /*
  * Class Methods
  */
-static void XawAsciiSinkClassPartInitialize(WidgetClass);
 static void XawAsciiSinkInitialize(Widget, Widget, ArgList, Cardinal*);
 static void XawAsciiSinkDestroy(Widget);
 static void XawAsciiSinkResize(Widget);
@@ -150,7 +149,7 @@ AsciiSinkClassRec asciiSinkClassRec = {
     "AsciiSink",		/* class_name */
     sizeof(AsciiSinkRec),	/* widget_size */
     XawInitializeWidgetSet,	/* class_initialize */
-    XawAsciiSinkClassPartInitialize,	/* class_part_initialize */
+    NULL,                       /* class_part_initialize */
     False,			/* class_inited	*/
     XawAsciiSinkInitialize,	/* initialize */
     NULL,			/* initialize_hook */
@@ -192,7 +191,11 @@ AsciiSinkClassRec asciiSinkClassRec = {
     SetTabs,			/* SetTabs */
     GetCursorBounds,		/* GetCursorBounds */
 #ifndef OLDXAW
-    NULL			/* extension */
+    XtInheritBeginPaint,        /* BeginPaint */
+    AsciiPreparePaint,          /* PreparePaint */
+    AsciiDoPaint,               /* DoPaint */
+    XtInheritEndPaint,          /* EndPaint */
+    NULL                        /* extension */
 #endif
   },
   /* ascii_sink */
@@ -206,27 +209,6 @@ WidgetClass asciiSinkObjectClass = (WidgetClass)&asciiSinkClassRec;
 /*
  * Implementation
  */
-static void
-XawAsciiSinkClassPartInitialize(WidgetClass wc _X_UNUSED)
-{
-#ifndef OLDXAW
-    AsciiSinkObjectClass cclass = (AsciiSinkObjectClass)wc;
-    XrmQuark record_type = XrmPermStringToQuark("TextSink");
-    TextSinkExt ext = cclass->text_sink_class.extension;
-
-    while (ext) {
-	if (ext->record_type == record_type &&
-	    ext->version == 1) {
-	    ext->PreparePaint = AsciiPreparePaint;
-	    ext->DoPaint = AsciiDoPaint;
-	    break;
-	}
-	ext = (TextSinkExt)ext->next_extension;
-    }
-    if (ext == NULL)
-	XtError("TextSinkClass: cannot resolve extension.\n");
-#endif
-}
 
 static int
 CharWidth(AsciiSinkObject sink, XFontStruct *font, int x, unsigned int c)

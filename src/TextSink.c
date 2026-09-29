@@ -135,17 +135,6 @@ static XtResource resources[] = {
 #undef offset
 
 #ifndef OLDXAW
-static TextSinkExtRec extension_rec = {
-    NULL,				/* next_extension */
-    NULLQUARK,				/* record_type */
-    1,					/* version */
-    sizeof(TextSinkExtRec),		/* record_size */
-    BeginPaint,
-    NULL,
-    NULL,
-    EndPaint
-};
-
 static XrmQuark Qdefault;
 #endif
 
@@ -199,7 +188,11 @@ TextSinkClassRec textSinkClassRec = {
     SetTabs,				/* SetTabs */
     GetCursorBounds,			/* GetCursorBounds */
 #ifndef OLDXAW
-    NULL,
+    BeginPaint,                         /* BeginPaint */
+    NULL,                               /* PreparePaint */
+    NULL,                               /* DoPaint */
+    EndPaint,                           /* EndPaint */
+    NULL                                /* extension */
 #endif
   },
 };
@@ -224,10 +217,6 @@ XawTextSinkClassPartInitialize(WidgetClass wc)
     superC = (TextSinkObjectClass) t_src->object_class.superclass;
 
 #ifndef OLDXAW
-    extension_rec.record_type = XrmPermStringToQuark("TextSink");
-    extension_rec.next_extension = (XtPointer)t_src->text_sink_class.extension;
-    t_src->text_sink_class.extension = &extension_rec;
-
     Qdefault = XrmPermStringToQuark("default");
 #endif
 
@@ -276,6 +265,22 @@ XawTextSinkClassPartInitialize(WidgetClass wc)
 	    superC->text_sink_class.GetCursorBounds;
 
 #ifndef OLDXAW
+    if (t_src->text_sink_class.BeginPaint == XtInheritBeginPaint)
+	t_src->text_sink_class.BeginPaint =
+	    superC->text_sink_class.BeginPaint;
+
+    if (t_src->text_sink_class.PreparePaint == XtInheritPreparePaint)
+	t_src->text_sink_class.PreparePaint =
+	    superC->text_sink_class.PreparePaint;
+
+    if (t_src->text_sink_class.DoPaint == XtInheritDoPaint)
+	t_src->text_sink_class.DoPaint =
+	    superC->text_sink_class.DoPaint;
+
+    if (t_src->text_sink_class.EndPaint == XtInheritEndPaint)
+	t_src->text_sink_class.EndPaint =
+	    superC->text_sink_class.EndPaint;
+
     XtSetTypeConverter(XtRString, XawRTextProperties, CvtStringToPropertyList,
 		       &CvtArgs[0], XtNumber(CvtArgs), XtCacheNone, NULL);
     XtSetTypeConverter(XawRTextProperties, XtRString, CvtPropertyListToString,
@@ -906,13 +911,13 @@ XawTextSinkBeginPaint(Widget w)
 {
     TextSinkObjectClass cclass = (TextSinkObjectClass)w->core.widget_class;
 
-    if (cclass->text_sink_class.extension->BeginPaint == NULL ||
-	cclass->text_sink_class.extension->PreparePaint == NULL ||
-	cclass->text_sink_class.extension->DoPaint == NULL ||
-	cclass->text_sink_class.extension->EndPaint == NULL)
+    if (cclass->text_sink_class.BeginPaint == NULL ||
+	cclass->text_sink_class.PreparePaint == NULL ||
+	cclass->text_sink_class.DoPaint == NULL ||
+	cclass->text_sink_class.EndPaint == NULL)
 	return (False);
 
-    return ((*cclass->text_sink_class.extension->BeginPaint)(w));
+    return ((*cclass->text_sink_class.BeginPaint)(w));
 }
 
 static Bool
@@ -938,7 +943,7 @@ XawTextSinkPreparePaint(Widget w, int y, int line, XawTextPosition from,
 {
     TextSinkObjectClass cclass = (TextSinkObjectClass)w->core.widget_class;
 
-    (*cclass->text_sink_class.extension->PreparePaint)
+    (*cclass->text_sink_class.PreparePaint)
 	(w, y, line, from, to, highlight);
 }
 
@@ -947,7 +952,7 @@ XawTextSinkDoPaint(Widget w)
 {
     TextSinkObjectClass cclass = (TextSinkObjectClass)w->core.widget_class;
 
-    (*cclass->text_sink_class.extension->DoPaint)(w);
+    (*cclass->text_sink_class.DoPaint)(w);
 }
 
 Bool
@@ -955,7 +960,7 @@ XawTextSinkEndPaint(Widget w)
 {
     TextSinkObjectClass cclass = (TextSinkObjectClass)w->core.widget_class;
 
-    return ((*cclass->text_sink_class.extension->EndPaint)(w));
+    return ((*cclass->text_sink_class.EndPaint)(w));
 }
 
 static Bool
